@@ -1,0 +1,34 @@
+**[Startseite](Home)**
+
+**Start**
+- [Funktionen](Funktionen)
+- [Panels und Voraussetzungen](Panels-und-Voraussetzungen)
+- [Installation und Flashen](Installation)
+- [Konfiguration (Module, Sprachen)](Konfiguration)
+
+**Geräte**
+- [Gas und Tanks](Gas-und-Tanks)
+- [Akkus, Power Stations und Victron](Akkus-und-Victron)
+- [Sensoren (BTHome, Ruuvi, SwitchBot)](Sensoren)
+- [Heizung und Kühlbox](Heizung-und-Kuehlbox)
+- [Fahrzeug: Hymer und Hobby](Fahrzeug)
+- [Startbild und WLED](Startbild-und-WLED)
+
+**Satelliten und Displays**
+- [Satelliten](Satelliten)
+- [Victron-Display (eigene Firmware)](Victron-Display)
+
+**Bedienen und Fernzugriff**
+- [App „S.O.C. Live“ (Android)](App)
+- [Live-Ansicht](Live-Ansicht)
+- [Tailscale – Fernzugriff](Tailscale)
+- [Home Assistant](Home-Assistant)
+
+**Technik**
+- [Kabelanschlüsse (LIN, CI-BUS, Zigbee-Modul)](Kabelanschluesse)
+- [Fehlersuche und Wartung](Fehlersuche)
+- [REST-API](REST-API)
+
+**Projekt**
+- [Quellen und Lizenzen](Quellen-und-Lizenzen)
+- [Mitmachen und Unterstützen](Mitmachen)
