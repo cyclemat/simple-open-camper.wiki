@@ -36,6 +36,16 @@ Drehen. Der MPU-6050 kommt an dieselben Pins wie das OLED (SDA GPIO 5, SCL GPIO 
   sonst die Spannung ein bzw. die USB-Verbindung ab). GND von Platine und Wandler verbinden.
 - Spätere Updates gehen über die Weboberfläche des Satelliten, ohne Wandler.
 
+**4-Kanal-MOSFET-Platine** *(Beta, ungetestet)* (diymore „DC 5-60V 4 Way MOS Switch Module“, ESP32-WROOM-32E) –
+[bei Amazon](https://link.amazon/B0bRpt0Lw):
+
+- Umgebung `satellite` (normaler ESP32). In der Weboberfläche des Satelliten vier Ausgänge anlegen:
+  **GPIO 16, 17, 26, 27** = Kanal 1–4 (aktiv High). Status-LED an GPIO 23. Belegung aus der Tasmota-Vorlage.
+- Versorgung 5–60 V (empfohlen 12 V) oder 5 V über USB-C. N-Kanal-MOSFETs bis 60 V schalten den **Minuspol**
+  (Low-Side): Verbraucher an Plus, sein Minus an die Ausgangsklemme.
+- Weil es MOSFETs sind, können die Ausgänge auch als **„Dimmer (PWM)“** laufen – z. B. für LED-Streifen.
+- Flashen: Meldet sich das Board nicht über USB-C, wie oben über die UART-Leiste mit USB-TTL-Wandler.
+
 **Was ein Satellit liest und schaltet**
 
 | Art | Umfang | Hinweise |
