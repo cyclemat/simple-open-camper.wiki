@@ -27,6 +27,8 @@ es Raum- und Wassertemperatur, Betriebszustand und Störungen und schaltet Heizu
   an den ESP32 – dort liegen 12 V.
 - Ein RJ12-Kabel (6P6C) oder einen RJ12-Verteiler für den Truma-Bus.
 
+![Anschlussplan CP Plus am LIN-Bus](https://raw.githubusercontent.com/cyclemat/simple-open-camper/main/docs/bilder/lin_cpplus.svg)
+
 **1. Transceiver anschließen**
 
 | Transceiver | Anschluss |
@@ -37,7 +39,7 @@ es Raum- und Wassertemperatur, Betriebszustand und Störungen und schaltet Heizu
 | RXD | **RX-Pin** des Panels (offener Ausgang: Pull-up 4,7 kΩ nach 3,3 V, auf fertigen Modulen meist schon drauf) |
 | TXD | **TX-Pin** des Panels |
 | SLP / NSLP (MCP2025: CS) | **3,3 V** – sonst schläft der Transceiver. Oder an einen GPIO und diesen als **Freigabe-Pin** eintragen |
-| Brücke „Master“ / 1 kΩ | **offen lassen** – beim CP Plus ist das CP Plus der Master |
+| Brücke „Master“ / 1 kΩ | **offen lassen** – beim CP Plus ist das CP Plus der Master (grünes TJA1021-Modul: **INH frei lassen**) |
 
 Welche Pins am Panel:
 
@@ -85,7 +87,7 @@ Welche Pins am Panel:
 - Ausschalten: **Heizung: Aus** – das Panel gibt die Pins sofort wieder frei.
 
 **Gut zu wissen**
-- Es läuft immer nur **eine** Heizung am LIN-Bus (CP Plus **oder** Alde). Für Alde siehe [Alde](Heizung-und-Kuehlbox).
+- Es läuft immer nur **eine** Heizung am LIN-Bus (CP Plus **oder** Alde). Für Alde siehe [Alde](Heizung).
 - Alle Quellen und Lizenzen: [Protokoll & verwandte Projekte](Quellen-und-Lizenzen).
 - Fehlersuche: im Panel-Log stehen „CP Plus: LIN auf UARTx (RX …, TX …)“ und ggf. Prüfsummenfehler.
 
