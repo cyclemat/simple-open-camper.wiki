@@ -1,8 +1,9 @@
 # Truma Combi direkt ohne CP Plus (Anleitung, Beta)
 
-### 🔥 Truma Combi direkt – ohne CP Plus *(Beta, ungetestet)*
+### 🔥 Truma Combi direkt – ohne CP Plus *(Beta – Verbindung getestet, Bedienen noch ungetestet)*
 
-*(Beta, an einer echten Combi noch ungetestet – Rückmeldungen sehr willkommen, gern als
+*(Beta: Die **LIN-Verbindung** wurde getestet (CrowPanel P4) – Erkennen und Lesen laufen. Das **Bedienen**
+(Befehle an die Combi) steht noch aus. Rückmeldungen sehr willkommen, gern als
 [GitHub-Issue](https://github.com/cyclemat/simple-open-camper/issues))*
 
 Hier **ersetzt das Panel das CP Plus**: Es ist selbst der „Master“ auf dem LIN-Bus und steuert die Combi direkt –
