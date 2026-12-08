@@ -148,11 +148,14 @@ Jeder Menüpunkt hat eine Seite mit der Bedienung und der Liste der unterstützt
   - [Bedienung und Geräteliste](Fahrzeug)
   - [Hymer Connect](Fahrzeug-Hymer)
   - [Hobby](Fahrzeug-Hobby)
-  - [Nordelettronica](Fahrzeug-Nordelettronica)
   - [CARAWATER-Wasserpumpe](Wasserpumpe-CARAWATER)
   - [Lippert OneControl](Fahrzeug-Lippert-OneControl)
   - [RV-C (Wohnmobil-CAN)](Fahrzeug-RV-C)
   - [Starlink](Fahrzeug-Starlink)
+- **E-Blocks**
+  - [Überblick](E-Blocks)
+  - [CBE DS-300 (I²C, P4)](E-Block-CBE-DS300)
+  - [Nordelettronica (RS485)](E-Block-Nordelettronica)
 - **[Shelly (BT)](Shelly-Bluetooth)**
 - **[Zigbee (Funkmodul)](Zigbee)**
 - **[Wasserwaage](Wasserwaage)**
@@ -179,6 +182,7 @@ Jeder Menüpunkt hat eine Seite mit der Bedienung und der Liste der unterstützt
 - [Quellen und Lizenzen](Quellen-und-Lizenzen)
 - [Geräte ohne Unterstützung (und warum)](Nicht-unterstuetzte-Geraete)
 - [Mitmachen und Unterstützen](Mitmachen)
+- [Alte Hardware gesucht (Legacy-Support)](Alte-Hardware)
 
 ---
 [Code und fertige Firmware](https://github.com/cyclemat/simple-open-camper) · [Änderungen](https://github.com/cyclemat/simple-open-camper/blob/main/CHANGELOG.md) · [English](EN-Home)
