@@ -18,6 +18,8 @@
   - [Tailscale – Fernzugriff](Tailscale)
   - [Home Assistant](Home-Assistant)
   - [Nachrichten aufs Handy (ntfy)](Regeln#nachrichten-aufs-handy-ntfy)
+  - [Mobilfunk-Modem (LTE)](Mobilfunk-Modem)
+  - [Meshtastic (LoRa)](Meshtastic)
 - **MQTT**
   - [Bedienung: Broker](MQTT)
   - [ESPHome, Tasmota & Co.](ESPHome-Tasmota)
@@ -60,6 +62,7 @@
     - [Autoterm / Planar](Heizung-Autoterm)
     - [Webasto (W-Bus)](Heizung-Webasto)
   - [Klimaanlage](Klimaanlage)
+- **[Bluetooth-Suche](Bluetooth-Suche)**
 - **Victron**
   - [Bedienung und Geräteliste](Victron)
   - [Victron per Bluetooth](Victron-Bluetooth)
@@ -85,8 +88,10 @@
     - [JK-BMS](Akku-JK)
     - [LiTime / Redodo / PowerQueen](Akku-LiTime)
     - [Liontron](Akku-Liontron)
+    - [Offgridtec](Akku-Offgridtec)
     - [Power Quarry / Shentec](Akku-Power-Quarry)
     - [Renogy](Akku-Renogy)
+    - [SmartBat](Akku-SmartBat)
     - [Super B](Akku-Super-B)
     - [Vatrer](Akku-Vatrer)
   - Per Kabel:
@@ -116,6 +121,7 @@
   - [Lippert OneControl](Fahrzeug-Lippert-OneControl)
   - [RV-C (Wohnmobil-CAN)](Fahrzeug-RV-C)
   - [Starlink](Fahrzeug-Starlink)
+  - [GPS-Empfänger](Fahrzeug-GPS)
 - **E-Blocks**
   - [Überblick](E-Blocks)
   - [CBE DS-300 (I²C, P4)](E-Block-CBE-DS300)

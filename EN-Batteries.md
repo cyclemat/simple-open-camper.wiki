@@ -6,7 +6,7 @@ item: [Power Stations](EN-Power-Stations). Victron devices and Cerbo GX:
 
 ## Operation
 
-- **Search:** on the panel **Settings → Batteries (BMS)** → "Search". In the editor there is the **Bluetooth search**
+- **Search:** on the panel **Settings → Batteries (BMS)** → "Search". In the editor there is the **[Bluetooth search](EN-Bluetooth-Search)**
   tab for this (since 0.2.33): one search for batteries, battery monitors, charge controllers, power stations, sensors,
   fridges, heaters and Victron, grouped by type. Tap the devices found or "Add". The **Batteries & energy** tab shows
   the devices already set up, split into batteries, battery monitors and charging; "Search devices" jumps from there to
@@ -39,8 +39,10 @@ item: [Power Stations](EN-Power-Stations). Victron devices and Cerbo GX:
 | [JK-BMS](EN-Battery-JK) | Bluetooth, connection · also RS485 | ✓ | test status open – feedback welcome |
 | [LiTime / Redodo / PowerQueen](EN-Battery-LiTime) | Bluetooth, connection | – | beta, not tested on any battery |
 | [Liontron](EN-Battery-Liontron) | Bluetooth, listen only (EKOcast) · older: JBD | ✓ | beta, not tested on any battery |
+| [Offgridtec](EN-Battery-Offgridtec) ("Offgridtec Akku Viewer" app, Topband) | Bluetooth, connection, listen only | ✓ | beta, not tested on any battery |
 | [Power Quarry / Shentec](EN-Battery-Power-Quarry) | Bluetooth, connection without pairing | ✓ | tested on the VB037 (2026-11-13), other models beta |
 | [Renogy](EN-Battery-Renogy) | Bluetooth, connection | ✓ | beta, not tested on any device |
+| [SmartBat](EN-Battery-SmartBat) ("LiFePO4 Power" app) | Bluetooth, connection | ✓ (type B) | beta, not tested on any battery |
 | [Super B](EN-Battery-Super-B) | Bluetooth, connection with pairing | – | beta, not tested on any battery |
 | [Vatrer](EN-Battery-Vatrer) | Bluetooth, connection | ✓ | beta, not tested on any battery |
 | [Battery on the CAN bus](EN-Battery-CAN-Bus) | CAN cable, any manufacturer | – | beta, not tested on any battery |

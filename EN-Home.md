@@ -33,8 +33,8 @@ All features in detail: [Features](EN-Features) · every device with manufacture
 - 🧩 Every optional module can be built in or left out in `platformio.ini`
 - 🌍 The panel UI is available in German, English, Spanish and French
 
-> Some pages exist in more detail in German only so far (web interface, rules, wiring pictures for satellites) – see
-> the [German manual](Home).
+> A few pages exist in more detail in German only so far (e.g. wiring pictures for satellites) – see the
+> [German manual](Home).
 
 ---
 
@@ -46,6 +46,7 @@ All features in detail: [Features](EN-Features) · every device with manufacture
 - [Panels and requirements](EN-Panels-and-Requirements)
 - [Board info – pin assignment and connectors per board](EN-Board-Info)
 - [Installation and flashing](EN-Installation)
+- [Web interface – overview](EN-Web-Interface)
 
 ### Settings – structured like the panel menu
 
@@ -55,6 +56,8 @@ Each menu item has a page with its operation and the list of supported devices; 
   - [Operation: Wi-Fi and access](EN-Network)
   - [Tailscale – remote access](EN-Tailscale)
   - [Home Assistant](EN-Home-Assistant)
+  - [Cellular modem (LTE)](EN-Mobile-Modem)
+  - [Meshtastic (LoRa)](EN-Meshtastic)
 - **MQTT**
   - [Operation: broker](EN-MQTT)
   - [ESPHome, Tasmota & co.](EN-ESPHome-Tasmota)
@@ -96,6 +99,7 @@ Each menu item has a page with its operation and the list of supported devices; 
     - [Autoterm / Planar](EN-Heater-Autoterm)
     - [Webasto (W-Bus)](EN-Heater-Webasto)
   - [Air conditioning](EN-Air-Conditioning) (Truma Aventa, Dometic FreshJet, MaxxFan)
+- **[Bluetooth search](EN-Bluetooth-Search)**
 - **Victron**
   - [Operation and device list](EN-Victron)
   - [Victron via Bluetooth](EN-Victron-Bluetooth)
@@ -121,8 +125,10 @@ Each menu item has a page with its operation and the list of supported devices; 
     - [JK-BMS](EN-Battery-JK)
     - [LiTime / Redodo / PowerQueen](EN-Battery-LiTime)
     - [Liontron](EN-Battery-Liontron)
+    - [Offgridtec](EN-Battery-Offgridtec)
     - [Power Quarry / Shentec](EN-Battery-Power-Quarry)
     - [Renogy](EN-Battery-Renogy)
+    - [SmartBat](EN-Battery-SmartBat)
     - [Super B](EN-Battery-Super-B)
     - [Vatrer](EN-Battery-Vatrer)
   - Wired:
@@ -152,6 +158,7 @@ Each menu item has a page with its operation and the list of supported devices; 
   - [Lippert OneControl](EN-Vehicle-Lippert-OneControl)
   - [RV-C (RV CAN bus)](EN-Vehicle-RV-C)
   - [Starlink](EN-Vehicle-Starlink)
+  - [GPS receiver](EN-Vehicle-GPS)
 - **E-blocks**
   - [Overview](EN-E-Blocks)
   - [CBE DS-300 (I²C, P4)](EN-E-Block-CBE-DS300)
@@ -161,8 +168,8 @@ Each menu item has a page with its operation and the list of supported devices; 
 - **[Spirit level](EN-Spirit-Level)**
 - **[Sound & music (P4)](EN-Sound-and-Music)**
 - **Rules**
-  - [Rules (German page)](Regeln)
-  - [Phone notifications (ntfy)](Regeln#nachrichten-aufs-handy-ntfy)
+  - [Rules](EN-Rules)
+  - [Phone notifications (ntfy)](EN-Rules#phone-notifications-ntfy)
 - **[Backup · Info](EN-Troubleshooting)**
 
 ### Connecting

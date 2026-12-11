@@ -59,8 +59,11 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | JK | JK BMS | BT connection · RS485 | test status open | [JK BMS](EN-Battery-JK) |
 | LiTime, Redodo, PowerQueen | LiTime BMS | BT connection | beta, untested | [LiTime](EN-Battery-LiTime) |
 | Liontron | EKOcast (new) · older (JBD) | BT listen · BT connection | beta, untested | [Liontron](EN-Battery-Liontron) |
+| Offgridtec (Topband) | batteries with the "Offgridtec Akku Viewer" app | BT connection (assign by hand) | beta, untested | [Offgridtec](EN-Battery-Offgridtec) |
+| Overkill Solar | BMS and batteries (JBD) | BT connection | test status open | [JBD](EN-Battery-JBD) |
 | Power Quarry / Shentec | CBT BMS (binary and ASCII) | BT connection | VB037 tested, others beta | [Power Quarry](EN-Battery-Power-Quarry) |
 | Renogy | batteries (also "Pro"), BT-1/BT-2, charge controllers Rover/Wanderer/Adventurer (also with built-in BT), DC-DC chargers, inverters, Smart Shunt 300/500 | BT connection | beta, untested | [Renogy](EN-Battery-Renogy) |
+| SmartBat | batteries "SmartBat-A/B…" ("LiFePO4 Power" app) | BT connection | beta, untested | [SmartBat](EN-Battery-SmartBat) |
 | Super B | Epsilon and others | BT connection with pairing | beta, untested | [Super B](EN-Battery-Super-B) |
 | Vatrer | Vatrer batteries | BT connection | beta, untested | [Vatrer](EN-Battery-Vatrer) |
 | all (Pylontech/SMA/Victron protocol) | batteries on the CAN bus | CAN | beta, untested | [Battery on the CAN bus](EN-Battery-CAN-Bus) |
@@ -131,6 +134,7 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | – | RV-C (RV CAN) | CAN | beta, untested | [RV-C](EN-Vehicle-RV-C) |
 | – | NMEA 2000 (boats: plotters, tanks, engines, wind, depth) | CAN, Boat Edition only (P4) | beta, untested | [NMEA 2000](EN-NMEA2000-Boats) |
 | Starlink | dish (local, no cloud) | Wi-Fi | beta, untested | [Starlink](EN-Vehicle-Starlink) |
+| u-blox and others | GPS modules NEO-6M, NEO-7M, NEO-M8N, ATGM336H (NMEA) | cable (UART) | beta, untested | [GPS receiver](EN-Vehicle-GPS) |
 
 ## 💡 Lights, switches, smart home
 

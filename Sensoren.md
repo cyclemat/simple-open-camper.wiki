@@ -4,7 +4,8 @@
 
 ## Bedienung
 
-- **Sensoren → Sensoren suchen**, gefundenen Sensor hinzufügen, Kachel aufs Panel ziehen.
+- **Sensoren → Sensoren suchen** (am Panel) bzw. im Editor die **[Bluetooth-Suche](Bluetooth-Suche)**, gefundenen Sensor
+  hinzufügen, Kachel aufs Panel ziehen.
 - Verschlüsselte Sensoren: Schlüssel ins Feld **PIN / Passwort** eintragen.
 - Die meisten Sensoren senden offen – das Panel hört nur mit, die App des Herstellers bleibt nutzbar.
 
@@ -18,11 +19,81 @@
 | [Thetford iNDUS](Sensor-Thetford-iNDUS) | Bluetooth, kurze Verbindung | Beta, ungetestet |
 | [Simarine STRx-Tanksensoren](Gas-Simarine) | Bluetooth, nur mithören | STR1 getestet, STR2/STR3 Beta |
 
+## Sensoren am Kabel direkt am Panel *(ab 0.2.35, Beta, ungetestet)*
+
+Dieselben Sensoren wie am Satelliten lassen sich auch direkt ans Panel hängen: **Einstellungen → Sensoren → Sensoren am
+Kabel** → „+ Sensor“ (bis zu **16 Sensoren**, ab 0.2.36; vorher 8). Jeder Wert erscheint als eigenes Gerät unter
+„Sensoren“ (Kacheln, Regeln, Home Assistant). Ab Werk ist kein Sensor eingerichtet; gemessen wird erst, wenn einer
+eingetragen ist.
+
+| Typ | Anschluss |
+|---|---|
+| Klima: BME280/BMP280, SHT3x/4x (auch SHT31-D), AHT20/AHT25/AHT30, SCD40/41 (CO₂) | I²C |
+| **BME680** (Temperatur, Feuchte, Druck, Gaswiderstand – ohne Bosch-IAQ-Index) · **AGS10** (Luftqualität TVOC, braucht eigene I²C-Pins, Bus dann 10 kHz) · **BH1750 / GY-302** (Helligkeit in lx) *(ab 0.2.36)* | I²C |
+| Strom: INA219/INA226 · genaue Spannungen: ADS1115 | I²C |
+| **MPU-6050** (Neigung für die [Wasserwaage](Wasserwaage)) | I²C |
+| DHT22 · HX711-Wägezelle · Durchfluss (YF-S201) | GPIO |
+| **DS18B20**-Temperaturfühler (bis 4 an einem Pin, 4,7 kΩ an 3,3 V) | GPIO (1-Wire) |
+| **Analogeingang** (Spannung, über zwei Punkte frei umrechnen, eigene Einheit) | Analog-Pin |
+| Tank: Ultraschall, Schwimmer mit Widerstandsgeber, Schwimmerschalter | GPIO / Analog-Pin |
+| **Tank: Sonden** – Stangen je GPIO, kontaktlose XKC-Y25 oder Widerstandsleiter an einem Analog-Pin (alle 60 s gemessen) | GPIO / Analog-Pin |
+| **Kontakt / Eingang** – Tür, Fenster, Schalter, Taster gegen GND (Anzeige „zu/offen“ oder „an/aus“), auch Touch-Taster **TTP223** (Pull-up aus, „Umkehren“ an). Spannungen wie 12 V nur über Optokoppler! | GPIO |
+
+- **CrowPanel P4:** I²C-Sensoren an den I²C-Stecker **J13** (HY2.0: 1 SCL, 2 SDA, 3 3,3 V, 4 GND) – SDA/SCL leer lassen.
+  Oder eigene Pins eintragen (zweiter Bus).
+- **S3-Panels:** I²C an zwei freien GPIOs. Welche Pins frei sind, steht auf der Wiki-Seite des Boards – belegte Pins von
+  Display, Touch, SD-Karte oder Funkchip stören das Panel.
+- Nicht im runden 1,46″, im Freenove 2,8″ und in den Victron-Ausgaben (dort kein Platz bzw. keine freien Pins).
+
+### Zusätzliche serielle Schnittstellen: SC16IS752 *(ab 0.2.36, Beta, ungetestet)*
+
+Zu wenig UARTs? Ein **SC16IS752** am selben I²C-Bus bringt zwei weitere – bis zu **5 Bausteine = 10 UARTs**
+(UART 10–19). Einrichten unter **Sensoren am Kabel** → „+ SC16IS752“: Adresse und Quarz eintragen, speichern. Danach
+gibt es bei **GPS**, **Votronic (Kabel)** und **RS485** in der Auswahl „Schnittstelle“ zusätzlich UART 10–19. Die
+eingebauten UARTs bleiben wie bisher nutzbar.
+
+| Baustein | Kanal A | Kanal B |
+|---|---|---|
+| 1 | UART 10 | UART 11 |
+| 2 | UART 12 | UART 13 |
+| 3 | UART 14 | UART 15 |
+| 4 | UART 16 | UART 17 |
+| 5 | UART 18 | UART 19 |
+
+- **Anschluss:** VCC an 3,3 V, GND, SDA, SCL wie die Sensoren. Das Gerät an TXA/RXA bzw. TXB/RXB des Bausteins.
+- **Adresse** über A0/A1 (16 Möglichkeiten, 0x48–0x57): beide an VDD = 0x48, beide an GND = 0x4d – Tabelle in
+  [docs/protokolle/sc16is752.md](https://github.com/cyclemat/simple-open-camper/blob/main/docs/protokolle/sc16is752.md).
+  Nicht dieselbe Adresse wie ein Sensor (ADS1115 hat ab Werk auch 0x48).
+- **Quarz:** die meisten Platinen haben 14,7456 MHz (auf dem Quarz aufgedruckt), manche 1,8432 MHz.
+- **Bis 38400 Baud.** Der Baustein wird über I²C abgefragt und puffert nur 64 Byte – für schnelle Datenströme
+  (Hobby CI-BUS, RS485-Satelliten mit 115200 Baud) reicht das nicht, die bleiben an eingebauten UARTs.
+- RS485-Wandler mit Richtungs-Pin: DE an einen GPIO des Panels.
+
+### Funkmodul CC1101 *(ab 0.2.36, Beta, ungetestet – nur Grundlage)*
+
+Ein CC1101-Funkmodul (z. B. **EBYTE E07-M1101D**, 433 MHz) lässt sich schon anschließen und einrichten:
+Editor → Einstellungen → **Sensoren** → „Funkmodul CC1101“. Bisher erkennt das Panel das Modul, stellt die Frequenz ein
+und hält es im Empfang (ASK/OOK). Als Lebenszeichen zeigt es die **Signalstärke** und die **Flanken am GDO0** – drückt
+man in der Nähe eine Funk-Fernbedienung, steigen beide. **Geräte auswerten (Funksteckdosen, Wettersensoren …) und
+Senden kommen später** auf dieser Grundlage.
+
+| Modul | Panel |
+|---|---|
+| VCC | **3,3 V** (nicht 5 V!) |
+| GND | GND |
+| SCK, MISO (SO), MOSI (SI), CSN | freie GPIOs (eigener SPI-Bus) |
+| GDO0 | freier GPIO (Empfangsdaten) |
+| GDO2 | frei lassen (für später) |
+
+- Frequenz 315 / 433,92 / 868,3 / 915 MHz – das E07-M1101D ist nur für **433 MHz** abgestimmt (Antenne).
+- Ab Werk aus; Diagnose über den seriellen Befehl `cc1101`. Details:
+  [docs/protokolle/cc1101.md](https://github.com/cyclemat/simple-open-camper/blob/main/docs/protokolle/cc1101.md).
+
 ## Sensoren per Kabel (über einen Satelliten)
 
-Temperaturfühler, Tanksonden, Kontakte, Analogwerte und der Lagesensor für die Wasserwaage hängen nicht am Panel,
-sondern an einem **[Satelliten](Satelliten)** – einem kleinen ESP32 irgendwo im Fahrzeug. Wie man sie anschließt:
-**[Satelliten: Anschließen](Satelliten-Anschliessen)**.
+Temperaturfühler, Tanksonden, Kontakte, Analogwerte und der Lagesensor für die Wasserwaage können auch an einem
+**[Satelliten](Satelliten)** hängen – einem kleinen ESP32 irgendwo im Fahrzeug, praktisch, wenn der Sensor weit weg vom
+Panel sitzt. Wie man sie anschließt: **[Satelliten: Anschließen](Satelliten-Anschliessen)**.
 
 | Sensor | Bild |
 |---|---|

@@ -4,7 +4,8 @@
 
 ## Operation
 
-- **Sensors → Search sensors**, add the sensor found, drag the tile onto the panel.
+- **Sensors → Search sensors** (on the panel) or the **[Bluetooth search](EN-Bluetooth-Search)** in the editor, add
+  the sensor found, drag the tile onto the panel.
 - Encrypted sensors: enter the key in the **PIN / password** field.
 - Most sensors broadcast openly – the panel only listens, the maker's app keeps working.
 
@@ -18,10 +19,79 @@
 | [Thetford iNDUS](EN-Sensor-Thetford-iNDUS) | Bluetooth, short connection | beta, untested |
 | [Simarine STRx tank sensors](EN-Gas-Simarine) | Bluetooth, listen only | STR1 tested, STR2/STR3 beta |
 
+## Wired sensors directly on the panel *(from 0.2.35, beta, untested)*
+
+The same sensors as on a satellite can also be wired straight to the panel: **Settings → Sensors → Wired sensors** →
+"+ Sensor" (up to **16 sensors** from 0.2.36; 8 before). Every value appears as its own device under "Sensors" (tiles,
+rules, Home Assistant). No sensor is set up by default; nothing is measured until one is added.
+
+| Type | Connection |
+|---|---|
+| Climate: BME280/BMP280, SHT3x/4x (also SHT31-D), AHT20/AHT25/AHT30, SCD40/41 (CO₂) | I²C |
+| **BME680** (temperature, humidity, pressure, gas resistance – no Bosch IAQ index) · **AGS10** (air quality TVOC, needs its own I²C pins, bus then 10 kHz) · **BH1750 / GY-302** (illuminance in lx) *(from 0.2.36)* | I²C |
+| Current: INA219/INA226 · precise voltages: ADS1115 | I²C |
+| **MPU-6050** (tilt for the [spirit level](EN-Spirit-Level)) | I²C |
+| DHT22 · HX711 load cell · flow (YF-S201) | GPIO |
+| **DS18B20** temperature probes (up to 4 on one pin, 4.7 kΩ to 3.3 V) | GPIO (1-Wire) |
+| **Analog input** (voltage, free two-point conversion, own unit) | analog pin |
+| Tank: ultrasonic, float with resistive sender, float switches | GPIO / analog pin |
+| **Tank: probes** – rods per GPIO, contactless XKC-Y25 or resistor ladder on one analog pin (measured every 60 s) | GPIO / analog pin |
+| **Contact / input** – door, window, switch, push button to GND (shown as "closed/open" or "on/off"), also the **TTP223** touch button (pull-up off, "Invert" on). Voltages such as 12 V only through an optocoupler! | GPIO |
+
+- **CrowPanel P4:** I²C sensors go to the I²C connector **J13** (HY2.0: 1 SCL, 2 SDA, 3 3.3 V, 4 GND) – leave SDA/SCL
+  empty. Or enter your own pins (second bus).
+- **S3 panels:** I²C on two free GPIOs. The board's wiki page lists the free pins – pins used by display, touch, SD card
+  or radio chip disturb the panel.
+- Not in the round 1.46″, the Freenove 2.8″ and the Victron editions (no room or no free pins).
+
+### Additional serial ports: SC16IS752 *(from 0.2.36, beta, untested)*
+
+Not enough UARTs? An **SC16IS752** on the same I²C bus adds two more – up to **5 chips = 10 UARTs** (UART 10–19).
+Set it up under **Wired sensors** → "+ SC16IS752": enter address and crystal, save. Afterwards **GPS**, **Votronic
+(cable)** and **RS485** additionally offer UART 10–19 under "Interface". The built-in UARTs stay usable as before.
+
+| Chip | Channel A | Channel B |
+|---|---|---|
+| 1 | UART 10 | UART 11 |
+| 2 | UART 12 | UART 13 |
+| 3 | UART 14 | UART 15 |
+| 4 | UART 16 | UART 17 |
+| 5 | UART 18 | UART 19 |
+
+- **Wiring:** VCC to 3.3 V, GND, SDA, SCL like the sensors. The device goes to TXA/RXA or TXB/RXB of the chip.
+- **Address** via A0/A1 (16 options, 0x48–0x57): both to VDD = 0x48, both to GND = 0x4d – table in
+  [docs/protokolle/sc16is752.md](https://github.com/cyclemat/simple-open-camper/blob/main/docs/protokolle/sc16is752.md)
+  (German). Not the same address as a sensor (the ADS1115 also defaults to 0x48).
+- **Crystal:** most boards have 14.7456 MHz (printed on the crystal), some 1.8432 MHz.
+- **Up to 38400 baud.** The chip is polled over I²C and buffers only 64 bytes – not enough for fast data streams
+  (Hobby CI-BUS, RS485 satellites at 115200 baud); those stay on built-in UARTs.
+- RS485 converter with a direction pin: DE to a GPIO of the panel.
+
+### CC1101 radio module *(from 0.2.36, beta, untested – groundwork only)*
+
+A CC1101 radio module (e.g. **EBYTE E07-M1101D**, 433 MHz) can already be connected and set up:
+editor → Settings → **Sensors** → “CC1101 radio module”. So far the panel detects the module, sets the frequency and
+keeps it receiving (ASK/OOK). As a sign of life it shows the **signal strength** and the **edges on GDO0** – pressing
+a radio remote nearby raises both. **Decoding devices (radio sockets, weather sensors …) and transmitting come
+later** on this basis.
+
+| Module | Panel |
+|---|---|
+| VCC | **3.3 V** (not 5 V!) |
+| GND | GND |
+| SCK, MISO (SO), MOSI (SI), CSN | free GPIOs (own SPI bus) |
+| GDO0 | free GPIO (receive data) |
+| GDO2 | leave open (for later) |
+
+- Frequency 315 / 433.92 / 868.3 / 915 MHz – the E07-M1101D is tuned for **433 MHz** only (antenna).
+- Off by default; diagnostics via the serial command `cc1101`. Details (German):
+  [docs/protokolle/cc1101.md](https://github.com/cyclemat/simple-open-camper/blob/main/docs/protokolle/cc1101.md).
+
 ## Wired sensors (via a satellite)
 
-Temperature sensors, tank probes, contacts, analog values and the tilt sensor for the spirit level are not connected
-to the panel but to a **[satellite](EN-Satellites)** – a small ESP32 somewhere in the vehicle. How to connect them:
+Temperature sensors, tank probes, contacts, analog values and the tilt sensor for the spirit level can also be connected
+to a **[satellite](EN-Satellites)** – a small ESP32 somewhere in the vehicle, handy when the sensor sits far from the
+panel. How to connect them:
 **[Satellites: wiring](EN-Satellite-Wiring)**. The **spirit level** has its own page: **[Spirit level](EN-Spirit-Level)**.
 
 ---
