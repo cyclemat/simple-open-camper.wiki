@@ -132,6 +132,7 @@ Each menu item has a page with its operation and the list of supported devices; 
     - [SmartBat](EN-Battery-SmartBat)
     - [Super B](EN-Battery-Super-B)
     - [Vatrer](EN-Battery-Vatrer)
+    - [WattCycle](EN-Battery-WattCycle)
   - Wired:
     - [Battery on the CAN bus](EN-Battery-CAN-Bus)
     - [Battery on the RS485 cable](EN-Battery-RS485)
@@ -176,6 +177,7 @@ Each menu item has a page with its operation and the list of supported devices; 
 ### Connecting
 - [Wired connections (LIN, CI-BUS, Zigbee module)](EN-Wired-Connections)
 - [Sensors on a satellite (with pictures)](EN-Satellite-Wiring)
+- [3D print: front plates for mounting](EN-3D-Print)
 
 ### Operation and remote access
 - [App "S.O.C. Live" (Android)](EN-App)
