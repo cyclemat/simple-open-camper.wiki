@@ -31,9 +31,14 @@
 |---|---|---|---|
 | [ANT](Akku-ANT) | Bluetooth, Verbindung | ✓ | Beta, an keinem Akku getestet |
 | [Berger](Akku-Berger) (Apps „Berger“ und „Berger LFP“) | Bluetooth, Verbindung | ✓ | Beta, an keinem Akku getestet |
+| [Büttner / Dometic (TEMPRA)](Akku-Buettner) | Bluetooth (Token) · **oder N-BUS-Kabel (ohne Token)** | ✓ | Beta, an keinem Gerät getestet |
 | [CS-BATTERIES](Akku-CS-BATTERIES) | Bluetooth, Verbindung mit Anmeldung | ✓ | Beta, an keinem Akku getestet |
+| [CTEK Battery Sense](Akku-CTEK) (Batteriewächter) | Bluetooth, Verbindung mit Freischaltung (Aufkleber-Code) | – | Beta, an keinem Gerät getestet |
 | [Daly / Bulltron](Akku-Daly-Bulltron) | Bluetooth, Verbindung · auch RS485 | ✓ | Teststand offen – Rückmeldungen willkommen |
 | [Eco-Worthy](Akku-Eco-Worthy) | Bluetooth, Verbindung | ✓ | Beta, an keinem Akku getestet |
+| [ECTIVE / Olys / Antarion Solar](Akku-ECTIVE) | Bluetooth, Verbindung | PV, Akku, Last | Beta, ungetestet |
+| [intAct Battery-Guard](Akku-Intact) | Bluetooth, Verbindung | Spannung | Beta, ungetestet |
+| [Enerdrive / TBS Dashboard](Akku-Enerdrive) | Bluetooth, Verbindung | Omnicharge Solar als „Renogy Laderegler" | ePRO & Co. Beta, ungetestet (Weg B QuickLink) |
 | [JBD / Xiaoxiang](Akku-JBD) | Bluetooth, Verbindung · auch RS485 | ✓ | Teststand offen – Rückmeldungen willkommen |
 | [JK-BMS](Akku-JK) | Bluetooth, Verbindung · auch RS485 | ✓ | Teststand offen – Rückmeldungen willkommen |
 | [LiTime / Redodo / PowerQueen](Akku-LiTime) | Bluetooth, Verbindung | – | Beta, an keinem Akku getestet |

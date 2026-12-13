@@ -31,6 +31,7 @@ rules, Home Assistant). No sensor is set up by default; nothing is measured unti
 | **BME680** (temperature, humidity, pressure, gas resistance – no Bosch IAQ index) · **AGS10** (air quality TVOC, needs its own I²C pins, bus then 10 kHz) · **BH1750 / GY-302** (illuminance in lx) *(from 0.2.36)* | I²C |
 | Current: INA219/INA226 · precise voltages: ADS1115 | I²C |
 | **MPU-6050** (tilt for the [spirit level](EN-Spirit-Level)) | I²C |
+| **Clock module DS3231 / DS1307** – keeps the time without internet and without power *(from 0.2.41)*, see [below](#clock-module-ds3231--ds1307-from-0241-beta-untested) | I²C |
 | DHT22 · HX711 load cell · flow (YF-S201) | GPIO |
 | **DS18B20** temperature probes (up to 4 on one pin, 4.7 kΩ to 3.3 V) | GPIO (1-Wire) |
 | **Analog input** (voltage, free two-point conversion, own unit) | analog pin |
@@ -44,6 +45,27 @@ rules, Home Assistant). No sensor is set up by default; nothing is measured unti
   or radio chip disturb the panel.
 - Not in the round 1.46″, the Freenove 2.8″ and the Victron editions (no room or no free pins).
 
+### Clock module DS3231 / DS1307 *(from 0.2.41, beta, untested)*
+
+Without internet the panel loses the time after a power cut – unless the board has a built-in clock chip (CrowPanel P4,
+Waveshare 7B). For all others there is the cheap **clock module with coin cell**:
+
+1. Module to **VCC (3.3 V), GND, SDA, SCL** – the same I²C pins as the other sensors (CrowPanel P4: connector J13).
+2. Switch it on: **on the display** under Settings → Display → Time → **"Clock module DS3231 / DS1307 (I²C)"** or
+   **in the web interface** under Sensors → "+ Sensor" → type **Clock module**. Choose the **chip** there too:
+   **DS3231** (e.g. ZS-042, accurate, also measures temperature) or **DS1307** (Tiny RTC, less accurate).
+   Without suitable I²C pins the panel says so (S3 panels: enter the pins in the web interface).
+3. Done: whenever the clock is set (internet, browser, manually, GPS), the panel writes the time to the module. After a
+   restart without internet it takes the time from it – the time line then shows "(Clock module)".
+
+- Address **0x68**. An **MPU-6050** has the same address – move it to **0x69** (AD0 to 3.3 V).
+- A **built-in clock chip takes priority**; the module is set as well.
+- If the module's clock had stopped (coin cell flat or never set), the panel sets it as soon as it knows the time.
+- **ZS-042:** charges the coin cell through a diode and a 200 Ω resistor. With a normal **CR2032** (not rechargeable)
+  remove the diode or resistor, or use an LIR2032.
+- Works the same on a satellite (type in its web interface if enabled in the build – by default only in the panel);
+  satellites get the time from the panel anyway.
+
 ### Water tank from the flow meter *(from 0.2.40, beta, untested)*
 
 The flow meter (YF-S201) can also **count down the contents of a water tank** – handy if the tank has no level sender.
@@ -54,8 +76,14 @@ Put the meter in the line **after** the tank (towards the pump).
 3. After filling up press **"Tank full"**, when topping up with a jerrycan **"Topped up …"** (enter litres), to correct
    it **"Contents …"**. The buttons are in the web interface and on the display.
 
-**On the display:** tap the tank, consumption or flow tile. The window shows tank contents, total consumption, flow and
-pulses per litre. There you can also **enter the tank size** (0 = no tank), **reset the consumption to 0** and calibrate
+**Usage today and live flow** *(from 0.2.41, beta)*: the meter counts every pulse continuously; the values are worked out
+every second – so the flow (l/min) is almost live (average over 2 s). New is **"Consumption today"** as its own tile (it
+starts at 0 at midnight; the previous day shows in the window as "Consumption yesterday"). The day change needs the
+time – the panel gets it from the internet (or the built-in clock chip of some boards), satellites get it from the panel
+from 0.2.41; both are saved every minute and survive a restart.
+
+**On the display:** tap the tank, consumption or flow tile. The window shows tank contents, consumption today,
+yesterday and in total, flow and pulses per litre. There you can also **enter the tank size** (0 = no tank), **reset the consumption to 0** and calibrate
 the **pulses per litre** (draw exactly 10 l into a measuring jug: new = old × counted litres ÷ 10).
 
 Works on the panel and on satellites (there in the satellite's web interface; on the panel display via MQTT/UDP/RS485,
@@ -104,6 +132,14 @@ later** on this basis.
 - Frequency 315 / 433.92 / 868.3 / 915 MHz – the E07-M1101D is tuned for **433 MHz** only (antenna).
 - Off by default; diagnostics via the serial command `cc1101`. Details (German):
   [docs/protokolle/cc1101.md](https://github.com/cyclemat/simple-open-camper/blob/main/docs/protokolle/cc1101.md).
+
+### Büttner / Dometic via N-BUS cable *(from 0.2.41, beta, untested)*
+
+Values from Büttner / Dometic energy systems (the **TEMPRA** battery) can be read directly from the N-BUS cable
+**without Bluetooth and without a token** – via a small **LIN transceiver** (TJA1027/TJA1021). Turn it on in the
+editor → **Sensors** → “Büttner / Dometic via N-BUS cable” (interface + RX pin). The battery then appears in the
+Bluetooth search under “Batteries on the cable”. Wiring and details:
+**[Büttner / Dometic (TEMPRA)](EN-Battery-Buettner)**.
 
 ## Wired switches directly on the panel *(from 0.2.38, beta, untested)*
 

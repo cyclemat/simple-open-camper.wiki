@@ -55,6 +55,7 @@
     - [Bedienung und Geräteliste](Heizung)
     - [Truma CP Plus am LIN-Bus](Truma-CP-Plus-LIN)
     - [Truma Combi direkt](Truma-Combi-direkt)
+    - [Truma LIN-Mitschnitt (Aventa)](Truma-LIN-Mitschnitt)
     - [Truma iNet Box](Truma-iNet-Box)
     - [Truma iNet X](Truma-iNet-X)
     - [Truma-Fehlertexte](Truma-Fehlertexte)
@@ -83,9 +84,14 @@
   - Per Bluetooth:
     - [ANT](Akku-ANT)
     - [Berger](Akku-Berger)
+    - [Büttner / Dometic (TEMPRA)](Akku-Buettner)
     - [CS-BATTERIES](Akku-CS-BATTERIES)
+    - [CTEK Battery Sense](Akku-CTEK)
     - [Daly / Bulltron](Akku-Daly-Bulltron)
     - [Eco-Worthy](Akku-Eco-Worthy)
+    - [ECTIVE / Olys / Antarion Solar](Akku-ECTIVE)
+    - [intAct Battery-Guard](Akku-Intact)
+    - [Enerdrive / TBS Dashboard](Akku-Enerdrive)
     - [JBD / Xiaoxiang](Akku-JBD)
     - [JK-BMS](Akku-JK)
     - [LiTime / Redodo / PowerQueen](Akku-LiTime)
@@ -100,6 +106,7 @@
   - Per Kabel:
     - [Akku am CAN-Bus](Akku-CAN-Bus)
     - [Akku am RS485-Kabel](Akku-RS485)
+    - [Büttner / Dometic am N-BUS](Akku-Buettner)
 - **Power Stations**
   - [Bedienung und Geräteliste](Power-Stations)
   - [Allpowers](PS-Allpowers)

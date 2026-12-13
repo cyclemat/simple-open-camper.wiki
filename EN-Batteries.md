@@ -32,9 +32,14 @@ item: [Power Stations](EN-Power-Stations). Victron devices and Cerbo GX:
 |---|---|---|---|
 | [ANT](EN-Battery-ANT) | Bluetooth, connection | ✓ | beta, not tested on any battery |
 | [Berger](EN-Battery-Berger) ("Berger" and "Berger LFP" apps) | Bluetooth, connection | ✓ | beta, not tested on any battery |
+| [Büttner / Dometic (TEMPRA)](EN-Battery-Buettner) | Bluetooth (token) · **or N-BUS cable (no token)** | ✓ | beta, not tested on any device |
 | [CS-BATTERIES](EN-Battery-CS-BATTERIES) | Bluetooth, connection with login | ✓ | beta, not tested on any battery |
+| [CTEK Battery Sense](EN-Battery-CTEK) (battery monitor) | Bluetooth, connection with unlock (sticker code) | – | beta, not tested on any device |
 | [Daly / Bulltron](EN-Battery-Daly-Bulltron) | Bluetooth, connection · also RS485 | ✓ | test status open – feedback welcome |
 | [Eco-Worthy](EN-Battery-Eco-Worthy) | Bluetooth, connection | ✓ | beta, not tested on any battery |
+| [ECTIVE / Olys / Antarion Solar](EN-Battery-ECTIVE) | Bluetooth, connection | PV, battery, load | beta, untested |
+| [intAct Battery-Guard](EN-Battery-Intact) | Bluetooth, connection | voltage | beta, untested |
+| [Enerdrive / TBS Dashboard](EN-Battery-Enerdrive) | Bluetooth, connection | Omnicharge Solar as "Renogy charge controller" | ePRO & co. beta, untested (route B QuickLink) |
 | [JBD / Xiaoxiang](EN-Battery-JBD) | Bluetooth, connection · also RS485 | ✓ | test status open – feedback welcome |
 | [JK-BMS](EN-Battery-JK) | Bluetooth, connection · also RS485 | ✓ | test status open – feedback welcome |
 | [LiTime / Redodo / PowerQueen](EN-Battery-LiTime) | Bluetooth, connection | – | beta, not tested on any battery |
