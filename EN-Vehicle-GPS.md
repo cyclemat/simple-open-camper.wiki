@@ -6,6 +6,8 @@ since 0.2.36 · panels only (not satellites, not the Victron Edition)
 A small GPS module on the panel provides time, position and speed – and guards the vehicle with a **drive-away
 alarm**. The values appear like the ports of a satellite called **"GPS"**.
 
+> Since 0.2.46 the drive-away alarm can also be added as a sensor to the [alarm system](EN-Alarm-System) – the alarm system then arms it and triggers sirens and lights.
+
 ## Suitable modules
 
 | Module | Satellite systems | Note |
@@ -16,6 +18,8 @@ alarm**. The values appear like the ports of a satellite called **"GPS"**.
 | ATGM336H and other NMEA modules | GPS + BeiDou | module type is not detected |
 
 If a "NEO-6M" also lists GLONASS, it is often a clone with a different chip – the panel accepts any NMEA output.
+
+**Where to buy:** [GPS module on Amazon](https://link.amazon/B0j4vNdo6)
 
 ## What works
 
@@ -67,6 +71,20 @@ RX   ─────────── TX pin (optional)
 4. Back inside the radius for 30 s → the alarm ends. Without reception there is no alarm (no false alarms in a garage).
 
 The alarm needs power at the panel and only helps as long as the phone can receive the message (internet at the panel).
+
+### Code to switch off (from 0.2.46, beta)
+
+Under **Settings → Vehicle → GPS** you can set a **code with 4–8 digits**. The tile "Drive-away alarm armed" on the
+panel then only switches off after entering the code on a **number pad**. After 5 wrong codes the input is locked
+(1 min, then 2, 4, 8 up to 15 min). The panel only stores a checksum, not the code. In the web interface, the app and
+in rules no code is needed (the panel password protects them). Forgot the code? Save a new one or remove it in the
+web interface.
+
+### Rule templates (from 0.2.46)
+
+In the rule editor under **Templates**: "Drive-away alarm light" (a light or relay on for 5 min as soon as the alarm
+triggers) and "arm in the evening" (22:00) / "disarm in the morning" (07:00). The tiles "Drive-away alarm" and
+"Drive-away alarm armed" must be on a page.
 
 ## Good to know
 

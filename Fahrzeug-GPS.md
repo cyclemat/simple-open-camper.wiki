@@ -6,6 +6,8 @@ Kabel (UART) · seit 0.2.36 · nur Panels (nicht Satelliten, nicht Victron Editi
 Ein kleines GPS-Modul am Panel liefert Uhrzeit, Standort und Geschwindigkeit – und passt als **Wegfahr-Alarm** auf das
 Fahrzeug auf. Die Werte erscheinen wie die Anschlüsse eines Satelliten **„GPS“**.
 
+> Ab 0.2.46 lässt sich der Wegfahr-Alarm auch als Melder in die [Alarmanlage](Alarmanlage) aufnehmen – dann schaltet die Alarmanlage ihn mit scharf und löst mit Sirenen und Licht aus.
+
 ## Passende Module
 
 | Modul | Satellitensysteme | Bemerkung |
@@ -16,6 +18,8 @@ Fahrzeug auf. Die Werte erscheinen wie die Anschlüsse eines Satelliten **„GPS
 | ATGM336H und andere NMEA-Module | GPS + BeiDou | Modultyp wird nicht erkannt |
 
 Steht auf einem „NEO-6M“ auch GLONASS, ist es oft ein Nachbau mit anderem Chip – das Panel nimmt jede NMEA-Ausgabe.
+
+**Bezugsquelle:** [GPS-Modul bei Amazon](https://link.amazon/B0j4vNdo6)
 
 ## Was geht
 
@@ -66,6 +70,20 @@ RX   ─────────── TX-Pin (optional)
 4. Zurück im Radius für 30 s → Alarm endet. Ohne Empfang gibt es keinen Alarm (keine Fehlalarme in der Garage).
 
 Der Alarm braucht Strom am Panel und hilft nur, solange das Handy die Nachricht empfangen kann (Internet am Panel).
+
+### Code zum Ausschalten (ab 0.2.46, Beta)
+
+Unter **Einstellungen → Fahrzeug → GPS** lässt sich ein **Code mit 4–8 Ziffern** einrichten. Dann schaltet die Kachel
+„Wegfahr-Alarm scharf“ am Panel nur noch nach Eingabe des Codes über einen **Ziffernblock** aus. Nach 5 falschen
+Codes ist die Eingabe gesperrt (1 min, dann 2, 4, 8 bis 15 min). Das Panel speichert nur eine Prüfsumme, nicht den
+Code. Im Webinterface, in der App und in Regeln geht das Ausschalten ohne Code (dort schützt das Panel-Passwort).
+Code vergessen? Im Webinterface einen neuen speichern oder den Code entfernen.
+
+### Regel-Vorlagen (ab 0.2.46)
+
+Im Regel-Editor unter **Vorlagen**: „Wegfahr-Alarm Licht“ (ein Licht oder Relais 5 min an, sobald der Alarm auslöst)
+und „abends scharf“ (22:00) / „morgens aus“ (07:00). Die Kacheln „Wegfahr-Alarm“ und „Wegfahr-Alarm scharf“ müssen
+dafür auf einer Seite liegen.
 
 ## Gut zu wissen
 
