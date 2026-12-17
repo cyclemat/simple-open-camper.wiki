@@ -165,6 +165,8 @@ Each menu item has a page with its operation and the list of supported devices; 
   - [RV-C (RV CAN bus)](EN-Vehicle-RV-C)
   - [Starlink](EN-Vehicle-Starlink)
   - [GPS receiver](EN-Vehicle-GPS)
+  - [Vehicle CAN (doors, engine)](EN-Vehicle-CAN)
+  - [Capturing vehicle CAN](EN-Vehicle-CAN-Capture)
   - [Weather](EN-Vehicle-Weather)
 - **E-blocks**
   - [Overview](EN-E-Blocks)

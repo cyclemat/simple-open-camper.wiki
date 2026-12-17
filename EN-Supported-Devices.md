@@ -65,7 +65,7 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | Overkill Solar | BMS and batteries (JBD) | BT connection | test status open | [JBD](EN-Battery-JBD) |
 | Power Quarry / Shentec | CBT BMS (binary and ASCII) | BT connection | VB037 tested, others beta | [Power Quarry](EN-Battery-Power-Quarry) |
 | Renogy | batteries (also "Pro"), BT-1/BT-2, charge controllers Rover/Wanderer/Adventurer (also with built-in BT), DC-DC chargers, inverters, Smart Shunt 300/500 | BT connection | beta, untested | [Renogy](EN-Battery-Renogy) |
-| SmartBat | batteries "SmartBat-A/B…" ("LiFePO4 Power" app) | BT connection | beta, untested | [SmartBat](EN-Battery-SmartBat) |
+| SmartBat | batteries "SmartBat-A/B…" ("LiFePO4 Power" app), incl. Offgridtec | BT connection | tested by a user | [SmartBat](EN-Battery-SmartBat) |
 | Super B | Epsilon and others | BT connection with pairing | beta, untested | [Super B](EN-Battery-Super-B) |
 | Vatrer | Vatrer batteries | BT connection | beta, untested | [Vatrer](EN-Battery-Vatrer) |
 | WattCycle | batteries "WT…"/"XDZN…" ("WattCycle" app) | BT connection | tested by a user | [WattCycle](EN-Battery-WattCycle) |
@@ -138,6 +138,7 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | – | NMEA 2000 (boats: plotters, tanks, engines, wind, depth) | CAN, Boat Edition only (P4) | beta, untested | [NMEA 2000](EN-NMEA2000-Boats) |
 | Starlink | dish (local, no cloud) | Wi-Fi | beta, untested | [Starlink](EN-Vehicle-Starlink) |
 | u-blox and others | GPS modules NEO-6M, NEO-7M, NEO-M8N, ATGM336H (NMEA) | cable (UART) | beta, untested | [GPS receiver](EN-Vehicle-GPS) |
+| VW, Ford, PSA, Mercedes, Toyota, Hyundai/Kia and others | base vehicle: doors, ignition, engine, values (signals from opendbc + capture assistant) | CAN, listen only | beta, untested | [Vehicle CAN](EN-Vehicle-CAN) |
 | Open-Meteo | weather (now + 7 days, full page and values) | internet | tested | [Weather](EN-Vehicle-Weather) |
 
 ## 💡 Lights, switches, smart home

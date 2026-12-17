@@ -64,7 +64,7 @@ erkannt, die Bedeutung der Werte ist aber noch nicht sicher – kann funktionier
 | Overkill Solar | BMS und Akkus (JBD) | BT Verbindung | Teststand offen | [JBD](Akku-JBD) |
 | Power Quarry / Shentec | CBT-BMS (binär und ASCII) | BT Verbindung | VB037 getestet, andere Beta | [Power Quarry](Akku-Power-Quarry) |
 | Renogy | Akkus (auch „Pro“), BT-1/BT-2, Laderegler Rover/Wanderer/Adventurer (auch mit eigenem BT), DC-DC-Lader, Wechselrichter, Smart Shunt 300/500 | BT Verbindung | Beta, ungetestet | [Renogy](Akku-Renogy) |
-| SmartBat | Akkus „SmartBat-A/B…“ (App „LiFePO4 Power“) | BT Verbindung | Beta, ungetestet | [SmartBat](Akku-SmartBat) |
+| SmartBat | Akkus „SmartBat-A/B…“ (App „LiFePO4 Power“), u. a. Offgridtec | BT Verbindung | von Nutzer getestet | [SmartBat](Akku-SmartBat) |
 | Super B | Epsilon u. a. | BT Verbindung mit Kopplung | Beta, ungetestet | [Super B](Akku-Super-B) |
 | Vatrer | Vatrer-Akkus | BT Verbindung | Beta, ungetestet | [Vatrer](Akku-Vatrer) |
 | WattCycle | Akkus „WT…“/„XDZN…“ (App „WattCycle“) | BT Verbindung | von Nutzer getestet | [WattCycle](Akku-WattCycle) |
@@ -137,6 +137,7 @@ erkannt, die Bedeutung der Werte ist aber noch nicht sicher – kann funktionier
 | – | NMEA 2000 (Boote: Plotter, Tanks, Motoren, Wind, Tiefe) | CAN, nur Boots-Edition (P4) | Beta, ungetestet | [NMEA 2000](NMEA2000-Boote) |
 | Starlink | Schüssel (lokal, ohne Cloud) | WLAN | Beta, ungetestet | [Starlink](Fahrzeug-Starlink) |
 | u-blox u. a. | GPS-Module NEO-6M, NEO-7M, NEO-M8N, ATGM336H (NMEA) | Kabel (UART) | Beta, ungetestet | [GPS-Empfänger](Fahrzeug-GPS) |
+| VW, Ford, PSA, Mercedes, Toyota, Hyundai/Kia u. a. | Basisfahrzeug: Türen, Zündung, Motor, Werte (Signale aus opendbc + Mitschnitt-Assistent) | CAN, nur mitlesen | Beta, ungetestet | [Fahrzeug-CAN](Fahrzeug-CAN) |
 | Open-Meteo | Wetter (jetzt + 7 Tage, ganze Seite und Werte) | Internet | getestet | [Wetter](Fahrzeug-Wetter) |
 
 ## 💡 Licht, Schalter, Smart Home
