@@ -24,6 +24,7 @@ erkannt, die Bedeutung der Werte ist aber noch nicht sicher – kann funktionier
 | Senso4s | Basic, Plus (Gasflaschen-Waage) | BT mithören | Beta, ungetestet | [Senso4s](Gas-Senso4s) |
 | Gasolina | GSO-GCio4 (Gaso-1) | BT mithören | Beta, ungetestet | [Gasolina](Gas-Gasolina) |
 | SkyRC / Berger | PTS01 (Berger Smart Level Gas) | BT mithören | Beta, ungetestet | [SkyRC PTS01](Gas-SkyRC-PTS01) |
+| Rotarex | DIMES (SRG-1-WAVE, LPG-Flasche) | BT mithören | Beta, ungetestet | [Rotarex DIMES](Gas-Rotarex-DIMES) |
 | Simarine | STR1, STR2, STR3 (Tanksensoren) | BT mithören | STR1 getestet, STR2/3 Beta | [Simarine](Gas-Simarine) |
 | AquaMeter | Wasserzähler mit Tankinhalt | BT kurz verbinden | Beta, ungetestet | [AquaMeter](Gas-AquaMeter) |
 | Garnet | SeeLevel II 709-BT/BTP3/BTP7 | BT mithören | Beta, ungetestet | [SeeLevel](Gas-SeeLevel) |
@@ -41,7 +42,7 @@ erkannt, die Bedeutung der Werte ist aber noch nicht sicher – kann funktionier
 | Truma | iNet Box · iNet X | BT Verbindung | iNet Box Beta, iNet X freigegeben | [iNet Box](Truma-iNet-Box), [iNet X](Truma-iNet-X) |
 | Truma | Aventa / Saphir (Klima) | über CP Plus (LIN) · Aventa 2. Gen. auch BT · Saphir auch IR | Beta | [Klimaanlage](Klimaanlage) |
 | Alde | Compact 3020, 3030, 3030 Plus | LIN | Beta | [Alde](Heizung-Alde) |
-| Vevor, Hcalory, HeaterCC, Booyood (Nordkapp) u. a. | Dieselheizungen (AirHeaterBLE, MVP2, Booyood V1–V2.1) | BT Verbindung | Beta, ungetestet | [Dieselheizung](Heizung-Diesel) |
+| Vevor, Hcalory, HeaterCC, Booyood (Nordkapp) u. a. | Dieselheizungen (AirHeaterBLE, MVP2, Booyood V1–V2.1) | BT Verbindung | Nordkapp Air getestet, andere Beta | [Dieselheizung](Heizung-Diesel) |
 | Autoterm / Planar | Air 2D, 4D | UART (5 V) oder BT-Adapter (Autoterm Connect 2) | Beta, ungetestet | [Autoterm](Heizung-Autoterm) |
 | Webasto | Thermo Top, Air Top | W-Bus (Kabel) | Beta, ungetestet | [Webasto](Heizung-Webasto) |
 | Dometic | FreshJet (FJX, FJZ, 1700 …) | BT Verbindung | Beta, ungetestet | [Klimaanlage](Klimaanlage) |
@@ -63,7 +64,7 @@ erkannt, die Bedeutung der Werte ist aber noch nicht sicher – kann funktionier
 | Offgridtec (Topband) | Akkus mit App „Offgridtec Akku Viewer“ | BT Verbindung (von Hand zuordnen) | Beta, ungetestet | [Offgridtec](Akku-Offgridtec) |
 | Overkill Solar | BMS und Akkus (JBD) | BT Verbindung | Teststand offen | [JBD](Akku-JBD) |
 | Power Quarry / Shentec | CBT-BMS (binär und ASCII) | BT Verbindung | VB037 getestet, andere Beta | [Power Quarry](Akku-Power-Quarry) |
-| Renogy | Akkus (auch „Pro“), BT-1/BT-2, Laderegler Rover/Wanderer/Adventurer (auch mit eigenem BT), DC-DC-Lader, Wechselrichter, Smart Shunt 300/500 | BT Verbindung | Beta, ungetestet | [Renogy](Akku-Renogy) |
+| Renogy | Akkus (auch „Pro“), BT-1/BT-2, Laderegler Rover/Wanderer/Adventurer (auch mit eigenem BT), DC-DC-Lader, Wechselrichter, Smart Shunt 300/500 | BT Verbindung | DC-DC-Lader (MPPT), Smart Shunt, LiFePO4-Akkus getestet; Rest Beta | [Renogy](Akku-Renogy) |
 | SmartBat | Akkus „SmartBat-A/B…“ (App „LiFePO4 Power“), u. a. Offgridtec | BT Verbindung | von Nutzer getestet | [SmartBat](Akku-SmartBat) |
 | Super B | Epsilon u. a. | BT Verbindung mit Kopplung | Beta, ungetestet | [Super B](Akku-Super-B) |
 | Vatrer | Vatrer-Akkus | BT Verbindung | Beta, ungetestet | [Vatrer](Akku-Vatrer) |
@@ -148,6 +149,7 @@ erkannt, die Bedeutung der Werte ist aber noch nicht sicher – kann funktionier
 | alle Zigbee-Hersteller | dasselbe ohne Zigbee2MQTT, mit ESP32-H2-Funkmodul (P4, rundes Panel) | Zigbee direkt | Beta, ungetestet | [Zigbee](Zigbee) |
 | Shelly | Gen1, Gen2+ | WLAN / MQTT | freigegeben | [MQTT](MQTT) |
 | Shelly | Gen2, Gen3, Gen4 | BT Verbindung | Beta, ungetestet | [Shelly (BT)](Shelly-Bluetooth) |
+| iPixel Color (No-Name) | LED-Pixelanzeigen 16×16 … 640×64 (Lauftext, GIF, Bilder) | BT Verbindung | Beta, ungetestet | [LED-Anzeigen](LED-Anzeige-iPixel) |
 | ESPHome, Tasmota, OpenMQTTGateway | Geräte mit Home-Assistant-Discovery | WLAN / MQTT | Beta | [ESPHome, Tasmota & Co.](ESPHome-Tasmota) |
 | WLED | LED-Streifen | WLAN / MQTT | freigegeben | [WLED](WLED) |
 | Waveshare | Modbus RTU Relay (8/16/32 Kanäle) | RS485 | Beta | [RS485 und Modbus](RS485) |

@@ -25,6 +25,7 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | Senso4s | Basic, Plus (cylinder scale) | BT listen | beta, untested | [Senso4s](EN-Gas-Senso4s) |
 | Gasolina | GSO-GCio4 (Gaso-1) | BT listen | beta, untested | [Gasolina](EN-Gas-Gasolina) |
 | SkyRC / Berger | PTS01 (Berger Smart Level Gas) | BT listen | beta, untested | [SkyRC PTS01](EN-Gas-SkyRC-PTS01) |
+| Rotarex | DIMES (SRG-1-WAVE, LPG cylinder) | BT listen | beta, untested | [Rotarex DIMES](EN-Gas-Rotarex-DIMES) |
 | Simarine | STR1, STR2, STR3 (tank sensors) | BT listen | STR1 tested, STR2/3 beta | [Simarine](EN-Gas-Simarine) |
 | AquaMeter | water meter with tank contents | BT short connections | beta, untested | [AquaMeter](EN-Gas-AquaMeter) |
 | Garnet | SeeLevel II 709-BT/BTP3/BTP7 | BT listen | beta, untested | [SeeLevel](EN-Gas-SeeLevel) |
@@ -42,7 +43,7 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | Truma | iNet Box · iNet X | BT connection | iNet Box beta, iNet X released | [iNet Box](EN-Truma-iNet-Box), [iNet X](EN-Truma-iNet-X) |
 | Truma | Aventa / Saphir (air con) | via CP Plus (LIN) · Aventa 2nd gen. also BT · Saphir also IR | beta | [Air conditioning](EN-Air-Conditioning) |
 | Alde | Compact 3020, 3030, 3030 Plus | LIN | beta | [Alde](EN-Heater-Alde) |
-| Vevor, Hcalory, HeaterCC, Booyood (Nordkapp) and others | diesel heaters (AirHeaterBLE, MVP2, Booyood V1–V2.1) | BT connection | beta, untested | [Diesel heater](EN-Heater-Diesel) |
+| Vevor, Hcalory, HeaterCC, Booyood (Nordkapp) and others | diesel heaters (AirHeaterBLE, MVP2, Booyood V1–V2.1) | BT connection | Nordkapp Air tested, others beta | [Diesel heater](EN-Heater-Diesel) |
 | Autoterm / Planar | Air 2D, 4D | UART (5 V) or BT adapter (Autoterm Connect 2) | beta, untested | [Autoterm](EN-Heater-Autoterm) |
 | Webasto | Thermo Top, Air Top | W-Bus (cable) | beta, untested | [Webasto](EN-Heater-Webasto) |
 | Dometic | FreshJet (FJX, FJZ, 1700 …) | BT connection | beta, untested | [Air conditioning](EN-Air-Conditioning) |
@@ -64,7 +65,7 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | Offgridtec (Topband) | batteries with the "Offgridtec Akku Viewer" app | BT connection (assign by hand) | beta, untested | [Offgridtec](EN-Battery-Offgridtec) |
 | Overkill Solar | BMS and batteries (JBD) | BT connection | test status open | [JBD](EN-Battery-JBD) |
 | Power Quarry / Shentec | CBT BMS (binary and ASCII) | BT connection | VB037 tested, others beta | [Power Quarry](EN-Battery-Power-Quarry) |
-| Renogy | batteries (also "Pro"), BT-1/BT-2, charge controllers Rover/Wanderer/Adventurer (also with built-in BT), DC-DC chargers, inverters, Smart Shunt 300/500 | BT connection | beta, untested | [Renogy](EN-Battery-Renogy) |
+| Renogy | batteries (also "Pro"), BT-1/BT-2, charge controllers Rover/Wanderer/Adventurer (also with built-in BT), DC-DC chargers, inverters, Smart Shunt 300/500 | BT connection | DC-DC charger (MPPT), Smart Shunt, LiFePO4 batteries tested; rest beta | [Renogy](EN-Battery-Renogy) |
 | SmartBat | batteries "SmartBat-A/B…" ("LiFePO4 Power" app), incl. Offgridtec | BT connection | tested by a user | [SmartBat](EN-Battery-SmartBat) |
 | Super B | Epsilon and others | BT connection with pairing | beta, untested | [Super B](EN-Battery-Super-B) |
 | Vatrer | Vatrer batteries | BT connection | beta, untested | [Vatrer](EN-Battery-Vatrer) |
@@ -149,6 +150,7 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | all Zigbee makers | the same without Zigbee2MQTT, with ESP32-H2 radio module (P4, round panel) | Zigbee direct | beta, untested | [Zigbee](EN-Zigbee) |
 | Shelly | Gen1, Gen2+ | Wi-Fi / MQTT | released | [MQTT](EN-MQTT) |
 | Shelly | Gen2, Gen3, Gen4 | BT connection | beta, untested | [Shelly (BT)](EN-Shelly-Bluetooth) |
+| iPixel Color (no-name) | LED pixel displays 16×16 … 640×64 (scrolling text, GIF, pictures) | BT connection | beta, untested | [LED displays](EN-LED-Display-iPixel) |
 | ESPHome, Tasmota, OpenMQTTGateway | devices with Home Assistant discovery | Wi-Fi / MQTT | beta | [ESPHome, Tasmota & Co.](EN-ESPHome-Tasmota) |
 | WLED | LED strips | Wi-Fi / MQTT | released | [WLED](EN-WLED) |
 | Waveshare | Modbus RTU Relay (8/16/32 channels) | RS485 | beta | [RS485 and Modbus](EN-RS485) |

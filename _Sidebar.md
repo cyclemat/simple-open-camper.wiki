@@ -49,6 +49,7 @@
     - [Senso4s](Gas-Senso4s)
     - [Gasolina](Gas-Gasolina)
     - [SkyRC PTS01 (Berger Gas)](Gas-SkyRC-PTS01)
+    - [Rotarex DIMES](Gas-Rotarex-DIMES)
     - [Simarine STRx](Gas-Simarine)
     - [Garnet SeeLevel](Gas-SeeLevel)
     - [AquaMeter (Wasser)](Gas-AquaMeter)
@@ -142,6 +143,7 @@
   - [CBE DS-300 (I²C, P4)](E-Block-CBE-DS300)
   - [Nordelettronica (RS485)](E-Block-Nordelettronica)
 - **[Shelly (BT)](Shelly-Bluetooth)**
+- **[LED-Anzeigen (iPixel)](LED-Anzeige-iPixel)**
 - **[Zigbee (Funkmodul)](Zigbee)**
 - **[Wasserwaage](Wasserwaage)**
 - **[Ton & Musik (P4)](Ton-und-Musik)**

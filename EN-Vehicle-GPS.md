@@ -19,7 +19,7 @@ alarm**. The values appear like the ports of a satellite called **"GPS"**.
 
 If a "NEO-6M" also lists GLONASS, it is often a clone with a different chip – the panel accepts any NMEA output.
 
-**Where to buy:** [GPS module on Amazon](https://link.amazon/B0j4vNdo6)
+**Where to buy:** [GPS module on Amazon](https://link.amazon/B0j4vNdo6) · [GPS antenna on Amazon](https://link.amazon/B02YhHAwh)
 
 ## What works
 
@@ -65,6 +65,15 @@ RX   ─────────── TX pin (optional)
 No cable, no pins; everything above and below (time, Driving, drive-away alarm) works the same. The device reports less
 often than a module – for the drive-away alarm set a short position interval on the Meshtastic device. A position is
 valid for 15 min here.
+
+**Without a GPS module: location from the phone** *(from 0.2.50, beta)* – the [S.O.C. Live app](EN-App) (Android and
+iPhone, 0.2.50 or later) can send the phone’s location to the panel. Open the app setup (Android: **long-press Back**,
+iPhone: **press with two fingers for one second**) → **"Update GPS"**; with
+**"Send automatically when the app opens"** this happens on every opening (at most every 5 min). If GPS on the panel is
+still off, it turns itself on with **source "Phone (S.O.C. Live app)"**. The location stays valid for 24 hours – for the
+weather location, the time (without internet) and placeholders like `{GPS}` in rules. **"Driving" and the drive-away
+alarm are not available with it** – the phone is usually not in the vehicle. The app only sends the location while it
+is open, never in the background.
 
 ## Drive-away alarm
 
