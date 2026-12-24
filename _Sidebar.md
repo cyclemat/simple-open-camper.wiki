@@ -105,6 +105,7 @@
     - [Liontron](Akku-Liontron)
     - [Offgridtec](Akku-Offgridtec)
     - [Power Quarry / Shentec](Akku-Power-Quarry)
+    - [PowerBoozt / Wattstunde Nova](Akku-PowerBoozt)
     - [Renogy](Akku-Renogy)
     - [SmartBat](Akku-SmartBat)
     - [Super B](Akku-Super-B)
@@ -150,6 +151,7 @@
   - [Überblick](E-Blocks)
   - [CBE DS-300 (I²C, P4)](E-Block-CBE-DS300)
   - [Nordelettronica (RS485)](E-Block-Nordelettronica)
+  - [ArSilicii (TTK-Bus, LIN)](E-Block-ArSilicii)
 - **[Shelly (BT)](Shelly-Bluetooth)**
 - **[LED-Anzeigen (iPixel)](LED-Anzeige-iPixel)**
 - **[Zigbee (Funkmodul)](Zigbee)**

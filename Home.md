@@ -103,7 +103,7 @@ Jeder Menüpunkt hat eine Seite mit der Bedienung und der Liste der unterstützt
     - [Autoterm / Planar](Heizung-Autoterm)
     - [Webasto (W-Bus)](Heizung-Webasto)
     - [Truma Trumatic C (Bedienteil-Ersatz)](Heizung-Trumatic-C)
-  - [Klimaanlage](Klimaanlage) (Truma Aventa, Dometic FreshJet, MaxxFan)
+  - [Klimaanlage](Klimaanlage) (Truma Aventa, Dometic FreshJet, Gree, MaxxFan)
 - **[Bluetooth-Suche](Bluetooth-Suche)**
 - **Victron**
   - [Bedienung und Geräteliste](Victron)
@@ -136,6 +136,7 @@ Jeder Menüpunkt hat eine Seite mit der Bedienung und der Liste der unterstützt
     - [Liontron](Akku-Liontron)
     - [Offgridtec](Akku-Offgridtec)
     - [Power Quarry / Shentec](Akku-Power-Quarry)
+    - [PowerBoozt / Wattstunde Nova](Akku-PowerBoozt)
     - [Renogy](Akku-Renogy)
     - [SmartBat](Akku-SmartBat)
     - [Super B](Akku-Super-B)

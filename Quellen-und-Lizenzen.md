@@ -29,7 +29,9 @@ gekennzeichnet. Vielen Dank an die Autorinnen und Autoren!
 | WLED (`src/wled.cpp`) | [WLED – MQTT-Schnittstelle](https://kno.wled.ge/interfaces/mqtt/) | EUPL-1.2 (WLED) | Topics und Befehle |
 | Cerbo GX (`src/cerbo.cpp`) | [victronenergy/dbus-flashmq](https://github.com/victronenergy/dbus-flashmq), [dbus-API im Victron-Wiki](https://github.com/victronenergy/venus/wiki/dbus) | siehe Projekt | Topics, Keepalive, Pfade der Werte |
 | Victron Smart Lithium, Smart BatteryProtect (`src/victron.cpp`) | [keshavdv/victron-ble](https://github.com/keshavdv/victron-ble) | Unlicense | Aufbau der Datensätze 0x05 und 0x09 |
-| Akkus mit BMS (`src/bms.cpp`) | [patman15/aiobmsble](https://github.com/patman15/aiobmsble) | Apache-2.0 | Erkennung, Rahmen und Werte für Daly/Bulltron, JBD, JK, LiTime/Redodo, Eco-Worthy, ANT, Vatrer, Super B Epsilon V2 |
+| Gree-Klimaanlagen (`src/gree_proto.h`, `src/gree.cpp`) | [cmroche/greeclimate](https://github.com/cmroche/greeclimate) | GPL-3.0 | Ablauf, Verschlüsselung und Schlüssel, Namen der Werte (nur Protokollwissen) |
+| | [tomikaa87/gree-remote](https://github.com/tomikaa87/gree-remote) | GPL-3.0 | Rahmen, Bedeutung der Werte (nur Protokollwissen) |
+| Akkus mit BMS (`src/bms.cpp`) | [patman15/aiobmsble](https://github.com/patman15/aiobmsble) | Apache-2.0 | Erkennung, Rahmen und Werte für Daly/Bulltron, JBD, JK, LiTime/Redodo, Eco-Worthy, ANT, Vatrer, Super B Epsilon V2, PowerBoozt/Wattstunde Nova |
 | | [mr-manuel/venus-os_dbus-serialbattery](https://github.com/mr-manuel/venus-os_dbus-serialbattery) | AGPL-3.0 | Protokolle JBD, JK-BMS (JK02), LiTime |
 | | Unterlagen vom Hersteller bzw. eigene Analyse der Apps | – | Super B (ältere Akkus), Power Quarry/Shentec, CS-BATTERIES (Anmeldung), SuperSense, WattCycle, AquaMeter |
 | | [frabnet/esphome-wattcycle-ble](https://github.com/frabnet/esphome-wattcycle-ble) | ohne Lizenz | nur Protokollwissen WattCycle (Freischalten, Rahmen, Register 140); eigener Code |
@@ -40,6 +42,7 @@ gekennzeichnet. Vielen Dank an die Autorinnen und Autoren!
 | | Analyse der App IceCube / Plug-in Festivals (Unterlage des Nutzers) | – | Set-Aufbau nach Modell, Bind |
 | BTHome (`src/bms.cpp`) | [bthome.io](https://bthome.io), [Bluetooth-Devices/bthome-ble](https://github.com/Bluetooth-Devices/bthome-ble) | MIT | Objekttabelle, Verschlüsselung |
 | Senso4s (`src/mopeka.cpp`) | [ksanislo/senso4s_ble](https://github.com/ksanislo/senso4s_ble) | Apache-2.0 | Werbepakete, Fehler- und Warncodes |
+| ArSilicii TTK-Bus (`src/rs485.cpp`) | [pkoevesdi/ars2mqtt](https://github.com/pkoevesdi/ars2mqtt) | ohne Lizenz | nur Protokollwissen: Kennungen, Befehlsbyte, Antworten (Spannungen, Zustände); eigener Code |
 | SwitchBot (`src/bms.cpp`) | [OpenWonderLabs/SwitchBotAPI-BLE](https://github.com/OpenWonderLabs/SwitchBotAPI-BLE) | siehe Projekt | Werbepakete der Thermo-Hygrometer |
 | Renogy (`src/bms.cpp`) | [cyrils/renogy-bt](https://github.com/cyrils/renogy-bt) | GPL-3.0 | Modbus-Register Laderegler, DC-DC-Lader, Akku, Wechselrichter |
 | | [IAmTheMitchell/renogy-ble](https://github.com/IAmTheMitchell/renogy-ble) | Apache-2.0 | Geräteerkennung, Smart Shunt 300, Akku Pro |

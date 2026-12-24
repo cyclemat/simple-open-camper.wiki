@@ -47,6 +47,7 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | Autoterm / Planar | Air 2D, 4D | UART (5 V) or BT adapter (Autoterm Connect 2) | beta, untested | [Autoterm](EN-Heater-Autoterm) |
 | Webasto | Thermo Top, Air Top | W-Bus (cable) | beta, untested | [Webasto](EN-Heater-Webasto) |
 | Dometic | FreshJet (FJX, FJZ, 1700 …) | BT connection | beta, untested | [Air conditioning](EN-Air-Conditioning) |
+| Gree, also rebranded (e.g. Berger) | air conditioners with Wi-Fi ("Gree+" app) | Wi-Fi, local | beta, tested with Berger Arktar Roof 3600 | [Air conditioning](EN-Air-Conditioning) |
 | Airxcel | MaxxFan Deluxe (roof fan) | IR | beta, untested | [IR satellite](EN-Satellite-IR) |
 
 ## 🔋 Batteries (BMS)
@@ -66,6 +67,7 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | Offgridtec (Topband) | batteries with the "Offgridtec Akku Viewer" app | BT connection (assign by hand) | beta, untested | [Offgridtec](EN-Battery-Offgridtec) |
 | Overkill Solar | BMS and batteries (JBD) | BT connection | test status open | [JBD](EN-Battery-JBD) |
 | Power Quarry / Shentec | CBT BMS (binary and ASCII) | BT connection | VB037 and CREABEST tested, others beta | [Power Quarry](EN-Battery-Power-Quarry) |
+| PowerBoozt / Wattstunde Nova | "BT-Battery" batteries | BT connection | PowerBoozt tested (200 Ah), Nova beta | [PowerBoozt](EN-Battery-PowerBoozt) |
 | Renogy | batteries (also "Pro"), BT-1/BT-2, charge controllers Rover/Wanderer/Adventurer (also with built-in BT), DC-DC chargers, inverters, Smart Shunt 300/500 | BT connection | DC-DC charger (MPPT), Smart Shunt, LiFePO4 batteries tested; rest beta | [Renogy](EN-Battery-Renogy) |
 | SmartBat | batteries "SmartBat-A/B…" ("LiFePO4 Power" app), incl. Offgridtec | BT connection | tested by a user | [SmartBat](EN-Battery-SmartBat) |
 | Super B | Epsilon and others | BT connection with pairing | beta, untested | [Super B](EN-Battery-Super-B) |

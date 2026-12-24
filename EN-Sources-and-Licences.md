@@ -29,7 +29,9 @@ authors!
 | WLED (`src/wled.cpp`) | [WLED – MQTT interface](https://kno.wled.ge/interfaces/mqtt/) | EUPL-1.2 (WLED) | Topics and commands |
 | Cerbo GX (`src/cerbo.cpp`) | [victronenergy/dbus-flashmq](https://github.com/victronenergy/dbus-flashmq), [dbus API in the Victron wiki](https://github.com/victronenergy/venus/wiki/dbus) | see project | Topics, keepalive, value paths |
 | Victron Smart Lithium, Smart BatteryProtect (`src/victron.cpp`) | [keshavdv/victron-ble](https://github.com/keshavdv/victron-ble) | Unlicense | Layout of records 0x05 and 0x09 |
-| Batteries with BMS (`src/bms.cpp`) | [patman15/aiobmsble](https://github.com/patman15/aiobmsble) | Apache-2.0 | Detection, frames and values for Daly/Bulltron, JBD, JK, LiTime/Redodo, Eco-Worthy, ANT, Vatrer, Super B Epsilon V2 |
+| Gree air conditioners (`src/gree_proto.h`, `src/gree.cpp`) | [cmroche/greeclimate](https://github.com/cmroche/greeclimate) | GPL-3.0 | Sequence, encryption and keys, value names (protocol knowledge only) |
+| | [tomikaa87/gree-remote](https://github.com/tomikaa87/gree-remote) | GPL-3.0 | Frames, meaning of the values (protocol knowledge only) |
+| Batteries with BMS (`src/bms.cpp`) | [patman15/aiobmsble](https://github.com/patman15/aiobmsble) | Apache-2.0 | Detection, frames and values for Daly/Bulltron, JBD, JK, LiTime/Redodo, Eco-Worthy, ANT, Vatrer, Super B Epsilon V2, PowerBoozt/Wattstunde Nova |
 | | [mr-manuel/venus-os_dbus-serialbattery](https://github.com/mr-manuel/venus-os_dbus-serialbattery) | AGPL-3.0 | Protocols JBD, JK-BMS (JK02), LiTime |
 | CS-BATTERIES, SuperSense, AquaMeter (`src/bms.cpp`) | own analysis of the apps | – | CS-BATTERIES login (app key, password), SuperSense tank module |
 | WattCycle (`src/bms.cpp`) | own analysis of the "WattCycle" app; [frabnet/esphome-wattcycle-ble](https://github.com/frabnet/esphome-wattcycle-ble) | – / no licence | protocol knowledge only (unlock, frames, registers 140/141/146); own code |
@@ -40,6 +42,7 @@ authors!
 | | Analysis of the IceCube / Plug-in Festivals app (user's document) | – | Set layout per model, bind |
 | BTHome (`src/bms.cpp`) | [bthome.io](https://bthome.io), [Bluetooth-Devices/bthome-ble](https://github.com/Bluetooth-Devices/bthome-ble) | MIT | Object table, encryption |
 | Senso4s (`src/mopeka.cpp`) | [ksanislo/senso4s_ble](https://github.com/ksanislo/senso4s_ble) | Apache-2.0 | Advertisements, error and warning codes |
+| ArSilicii TTK bus (`src/rs485.cpp`) | [pkoevesdi/ars2mqtt](https://github.com/pkoevesdi/ars2mqtt) | no licence | protocol knowledge only: identifiers, command byte, replies (voltages, states); own code |
 | SwitchBot (`src/bms.cpp`) | [OpenWonderLabs/SwitchBotAPI-BLE](https://github.com/OpenWonderLabs/SwitchBotAPI-BLE) | see project | Advertisements of the thermo-hygrometers |
 | | Manufacturer documents or own analysis of the apps | – | Super B (older batteries), Power Quarry/Shentec |
 | Renogy (`src/bms.cpp`) | [cyrils/renogy-bt](https://github.com/cyrils/renogy-bt) | GPL-3.0 | Modbus registers of charge controllers, DC-DC chargers, batteries, inverters |
