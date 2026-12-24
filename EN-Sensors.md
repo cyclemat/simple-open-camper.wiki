@@ -90,6 +90,106 @@ Works on the panel and on satellites (there in the satellite's web interface; on
 not via Bluetooth). The contents are saved every minute. Accuracy depends on the meter: calibrate "pulses per litre"
 with a measuring jug.
 
+### Fan (PC fan, temperature-controlled) *(from 0.2.60, beta, untested)*
+
+Typical in a caravan: in summer, heat builds up behind the **absorption fridge** and it hardly cools any more. One or
+two **PC fans (12 V)** in the vent grille help – the fan type controls them by a temperature, measures the speed and
+shows everything on the main panel.
+
+**Defaults: on from 30 °C, full from 39 °C** – why so early is explained below under “Absorption fridge”.
+
+**Where:** on a **satellite** (web interface → More sensors → “+ Sensor” → type “Fan”) or directly on the **panel**
+(Settings → Sensors → Wired sensors). The fan is controlled **where it is connected** – even if the panel is off or
+Wi‑Fi is down (satellites have no rules, so the control is built into the sensor).
+
+**Settings:**
+
+| Field | Meaning |
+|---|---|
+| Type | 4-pin (PWM wire), 3-pin or 2-pin (both via MOSFET) |
+| Control (PWM) on GPIO | 4-pin: blue wire; 3-/2-pin: MOSFET gate |
+| Tach on GPIO | speed (4- and 3-pin, empty = none) |
+| Control by temperature | satellite: one of its own temperature sensors (DS18B20, BME280 …); panel: any temperature in the panel |
+| On from / Full power from | default 30 °C / 39 °C – the power rises evenly in between; off below “On from” − 2 K |
+| Minimum power | lowest power while running (4-pin 20 %, 3-/2-pin 40 %) |
+| Start-up time | full power for this many seconds first so the fan starts reliably (3-/2-pin 2 s) |
+| PWM frequency | 3-/2-pin: 25 kHz (quiet) or 100 Hz (for simple MOSFET stages) – 4-pin always 25 kHz |
+| Invert output | if a transistor/optocoupler inverts the signal |
+
+**Wiring 4-pin:** yellow 12 V, black GND, **blue (PWM)** directly to the control GPIO, **green (tach)** to the tach
+GPIO with **10 kΩ to 3.3 V**. Connect the GND of the fan supply and the ESP32. The fan stays on 12 V; many 4-pin fans
+keep turning slowly at 0 % (by design).
+
+**Wiring 3-/2-pin:** **logic-level MOSFET** (e.g. IRLZ44N, AO3400 – switches reliably at 3.3 V) in the fan’s
+**negative lead**: source to GND, drain to black, gate via **100 Ω** to the control GPIO and **10 kΩ** to GND.
+**Flyback diode** (e.g. 1N5819) across the fan (cathode to +12 V). 3-pin: tach (yellow/green) via **1 kΩ** to the tach
+GPIO, **10 kΩ to 3.3 V**. Because the MOSFET chops the fan’s supply, the speed is measured every 10 s in a short window
+at full power (0.3 s) – barely audible.
+
+**On the panel** each fan shows up as:
+- **Fan** – switch with power (dimmable). Setting the power or switching off = **manual** (stays like that, also after
+  a restart).
+- **Fan Automatic** – switch on again = the fan follows the temperature again.
+- **Speed** (rpm, with tach), **Power** (%) and **Temperature** as values.
+- **Fan Fault** (with tach): on if the fan does not turn for 10 s at power > 0. It then tries to start again every 30 s.
+
+If the temperature is missing for more than 1 min (sensor disconnected, satellite unreachable), the fan runs at
+**full power** – better loud than a warm fridge. The type can be left out of the build with the switch `fan`
+(`satellite/platformio.ini`, section `[sensors]`) or `SENS_FAN`; no fan is set up out of the box.
+
+#### Absorption fridge: why the fan helps
+
+##### How it works
+
+- A heater (gas flame or heating element) drives a mixture of **ammonia, water and hydrogen** through the pipes at the
+  back. There is no compressor and there are no moving parts, which is why it runs silently.
+- The heat from the inside **and** the heater's own heat have to be given off to the air at the top rear, at the
+  **condenser** (cooling fins) and the **absorber**.
+- So it only cools as well as the air behind it carries the heat away. **The warmer the air at the fins, the worse it
+  cools** – above a certain temperature hardly at all.
+
+##### Why it struggles in summer
+
+- Fridges are built for a **climate class**: **N** up to about **32 °C**, **ST** up to about **38 °C**, **T** up to
+  about **43 °C** ambient. Many caravan fridges are N or ST.
+- Behind the fridge it is much warmer than in the living area: heater heat, sun on the wall, poor air flow. If the air
+  there is at 40–50 °C, it can no longer hold the inside temperature – the contents warm up although it is "running".
+- **Sun on the fridge side** makes this much worse. If possible, park so that the vent grilles are in the shade.
+
+##### Ventilation: the chimney effect
+
+- From the factory there is a **lower grille** (cool air in) and an **upper grille** (warm air out) or a roof flue.
+  The warm air rises behind the fridge by itself – this is the **chimney effect**.
+- The air path must be free: do not stuff anything behind the fridge, no insulation in the shaft, do not block the gap
+  between appliance and wall. Close gaps beside or above the appliance through which air bypasses the condenser with
+  sheet metal or insulation strips – the air should flow **through the fins**.
+- **Fans** help when the chimney effect is not enough. Best in the **upper** grille or directly above the condenser,
+  **blowing outwards**: that way they support the chimney effect instead of working against it. One or two 12 V PC
+  fans (80–120 mm) are usually enough.
+- **Switch on early:** not only at 50 °C, but from about **30 °C** behind the appliance, full power at about
+  **39 °C**. That way it never gets hot in the first place. This is exactly what the fan does here by default.
+- Place the **sensor** in the air flow behind the fridge, above the condenser – not directly on the fins and not near
+  the burner flue (there it measures the exhaust heat, not the air).
+
+##### More practical tips
+
+- **Stand level:** an absorption fridge needs an almost level position (depending on the model about ±3°, newer ones
+  up to ±6°). If it stands at an angle for a long time, it cools badly or not at all. The
+  **[spirit level](EN-Spirit-Level)** helps with levelling.
+- **Pre-cool:** switch it on at 230 V the day before the trip and only then fill it with **already cold** food. An
+  absorption fridge needs hours to cool down warm contents.
+- **Do not overfill:** the air inside has to reach the inner cooling fins.
+- **12 V only while driving:** 12 V mode has no thermostat and draws a lot of current (often 8–15 A). When parked,
+  switch to gas or 230 V.
+- **Winter:** below about 8–10 °C outside, fit the **winter covers** on the grilles, otherwise the condenser gets too
+  cold and the freezer compartment thaws. In summer always remove the covers.
+- Check the **door seal** (clamp a sheet of paper – it should be hard to pull out) and defrost regularly: ice on the
+  inner fins insulates.
+- **Gas mode:** burner and flue soot up over time and the flame gets weaker – servicing belongs in professional hands.
+
+These notes are general practical knowledge. The manual of the fridge or vehicle manufacturer always takes precedence
+(vent cross-sections, permitted tilt, winter cover).
+
 ### Additional serial ports: SC16IS752 *(from 0.2.36, beta, untested)*
 
 Not enough UARTs? An **SC16IS752** on the same I²C bus adds two more – up to **5 chips = 10 UARTs** (UART 10–19).

@@ -1,9 +1,9 @@
 # 🚐 Swift / Sterling caravans (Sargent CAN)
 
-**Settings → RS485 / CAN → CAN bus** · Status: *beta, not tested on any caravan* · Connection: CAN bus (125 kbit/s) ·
+**Settings → RS485 / CAN → CAN bus** · Status: *beta – tested by a user on a Sargent EC480 (on a satellite): reading values works, switching lights not yet tested* · Connection: CAN bus (125 kbit/s) ·
 since 0.2.53
 
-Recent **Swift** and **Sterling** caravans link the control panel, the Sargent power supply (EC6xx), the Alde heating
+Recent **Swift** and **Sterling** caravans link the control panel, the Sargent power supply (e.g. EC480, EC6xx), the Alde heating
 and the solar charger with a CAN bus. The panel listens on that bus and shows the values in the device list under
 **“Swift”** – and, if you like, all together as a full page.
 
@@ -60,6 +60,14 @@ RJ45/Molex adapters, so colours may differ:
    (one protocol per bus).
 3. Below the switch you see how many of the eight message types are currently received.
 
+## On a satellite (from 0.2.59)
+
+Any satellite with CAN (ESP32, C3, C6) can read the Swift/Sterling bus as well and passes the values to the panel as
+its own points – usable there like any satellite point for tiles, rules and the alarm system. Set it up in the
+satellite's web interface, card **“Swift/Sterling CAN”**: enter the transceiver's RX/TX, switch on, save.
+**“Allow switching and dimming lights”** (off by default) enables switching; then the satellite transmits. The
+satellite's CAN bus then belongs to Swift/Sterling – vehicle CAN is switched off.
+
 ## Switching lights
 
 By default the panel **only listens** and transmits nothing. Only with **“Switch and dim lights (panel transmits)”**
@@ -75,6 +83,20 @@ The **heating** cannot be controlled in this version.
 ## Troubleshooting
 
 - Nothing arrives: CAN-H/CAN-L swapped, bit rate (125 kbit/s), pins. The serial command `can` shows the bus.
-- The serial command **`swift`** shows the last raw data per message – please include it in feedback.
+- The serial command **`swift`** shows the last raw data per message – please include it in feedback. On a satellite
+  they are shown in the card under **“Raw bus data”** (from 0.2.60). From 0.2.60 `swift` also shows the last switching
+  attempt (sent, or why not) and the CAN bus counters.
+- **Capture over USB** (panel and satellite, from 0.2.60): connect the device to the PC by USB, open a serial console at
+  115200 baud (e.g. Arduino Serial Monitor, PuTTY) and type **`swift mit`**. For 60 seconds every message on the bus is
+  shown – commands (`00B`) every time, everything else only when it changes. `swift mit alle 120` shows every message
+  for 120 seconds, `swift stop` ends early. At the end there is a list of all IDs on the bus.
+  This shows what the control panel really sends when switching: start the capture, switch the interior light on and
+  off on the control panel, copy the output and send it in. **`swift schalte 1`** (1 interior light, 2 awning,
+  3 entrance, 4/5 dimmers) switches from the console and shows right away whether it was sent.
+- Switching does nothing: the command is only sent if “switch lights” is allowed and `033` and `05B` arrived within
+  the last 30 seconds – `swift` shows the reason. On the SN65HVD230, pin 8 (Rs) must be tied to GND, otherwise it only
+  listens.
+- A value is missing (e.g. outside temperature): the temperatures come in `083` (outside bytes 3–4, inside 5–6,
+  counted from 1, ×0.1 kelvin). If that reads `00 00`, the caravan reports no sensor – S.O.C. then hides the value.
 
 Background and byte layout: `docs/protokolle/swift_sargent_can.md` in the repository.
