@@ -100,6 +100,7 @@
     - [intAct Battery-Guard](Akku-Intact)
     - [Enerdrive / TBS Dashboard](Akku-Enerdrive)
     - [JBD / Xiaoxiang](Akku-JBD)
+    - [KA Solar (KickAss MPPT)](Akku-KA-Solar)
     - [JK-BMS](Akku-JK)
     - [LiTime / Redodo / PowerQueen](Akku-LiTime)
     - [Liontron](Akku-Liontron)
@@ -111,6 +112,7 @@
     - [Super B](Akku-Super-B)
     - [Vatrer](Akku-Vatrer)
     - [WattCycle](Akku-WattCycle)
+    - [Wattstunde](Akku-Wattstunde)
   - Per Kabel:
     - [Akku am CAN-Bus](Akku-CAN-Bus)
     - [Akku am RS485-Kabel](Akku-RS485)

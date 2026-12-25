@@ -40,6 +40,7 @@ item: [Power Stations](EN-Power-Stations). Victron devices and Cerbo GX:
 | [ECTIVE / Olys / Antarion Solar](EN-Battery-ECTIVE) | Bluetooth, connection | PV, battery, load | beta, untested |
 | [intAct Battery-Guard](EN-Battery-Intact) | Bluetooth, connection | voltage | beta, untested |
 | [Enerdrive / TBS Dashboard](EN-Battery-Enerdrive) | Bluetooth, connection | Omnicharge Solar as "Renogy charge controller" | ePRO & co. beta, untested (route B QuickLink) |
+| [KA Solar (KickAss MPPT)](EN-Battery-KA-Solar) (charge controller) | Bluetooth, connection | PV, battery, load · load switchable | beta, not tested on any controller |
 | [JBD / Xiaoxiang](EN-Battery-JBD) | Bluetooth, connection · also RS485 | ✓ | tested by a user (Supervolt Polar) |
 | [JK-BMS](EN-Battery-JK) | Bluetooth, connection · also RS485 | ✓ | test status open – feedback welcome |
 | [LiTime / Redodo / PowerQueen](EN-Battery-LiTime) | Bluetooth, connection | – | tested by a user (Redodo, LiTime) |
@@ -52,6 +53,7 @@ item: [Power Stations](EN-Power-Stations). Victron devices and Cerbo GX:
 | [Super B](EN-Battery-Super-B) | Bluetooth, connection with pairing | – | beta, not tested on any battery |
 | [Vatrer](EN-Battery-Vatrer) | Bluetooth, connection | ✓ | beta, not tested on any battery |
 | [WattCycle](EN-Battery-WattCycle) ("WattCycle" app, "WT…") | Bluetooth, connection | ✓ | tested by a user (314 Ah) |
+| [Wattstunde](EN-Battery-Wattstunde) ("WATTSTUNDE" app, Topband) | Bluetooth, connection, listen only | ✓ | beta, not tested on any battery |
 | [Battery on the CAN bus](EN-Battery-CAN-Bus) | CAN cable, any manufacturer | – | beta, not tested on any battery |
 | [Battery on the RS485 cable](EN-Battery-RS485) | RS485 cable: JBD, Daly, JK | ✓ | beta, not tested on any battery |
 | [Victron Smart Lithium](EN-Victron-Bluetooth) | Bluetooth, listen only (Instant Readout) | – | see the Victron page |

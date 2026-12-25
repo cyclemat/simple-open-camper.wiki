@@ -67,12 +67,14 @@ erkannt, die Bedeutung der Werte ist aber noch nicht sicher – kann funktionier
 | Overkill Solar | BMS und Akkus (JBD) | BT Verbindung | Teststand offen | [JBD](Akku-JBD) |
 | Power Quarry / Shentec | CBT-BMS (binär und ASCII) | BT Verbindung | VB037 und CREABEST getestet, andere Beta | [Power Quarry](Akku-Power-Quarry) |
 | PowerBoozt / Wattstunde Nova | Akkus „BT-Battery“ | BT Verbindung | PowerBoozt getestet (200 Ah), Nova Beta | [PowerBoozt](Akku-PowerBoozt) |
+| KA Solar (KickAss) | MPPT-Laderegler mit App „KA Solar“ (20 A, 40 A, In-Line) | BT Verbindung (von Hand zuordnen), Last schaltbar | Beta, ungetestet | [KA Solar](Akku-KA-Solar) |
 | Renogy | Akkus (auch „Pro“), BT-1/BT-2, Laderegler Rover/Wanderer/Adventurer (auch mit eigenem BT), DC-DC-Lader, Wechselrichter, Smart Shunt 300/500 | BT Verbindung | DC-DC-Lader (MPPT), Smart Shunt, LiFePO4-Akkus getestet; Rest Beta | [Renogy](Akku-Renogy) |
 | SmartBat | Akkus „SmartBat-A/B…“ (App „LiFePO4 Power“), u. a. Offgridtec | BT Verbindung | von Nutzer getestet | [SmartBat](Akku-SmartBat) |
 | Super B | Epsilon u. a. | BT Verbindung mit Kopplung | Beta, ungetestet | [Super B](Akku-Super-B) |
 | Supervolt | Polar (JBD) | BT Verbindung | von Nutzer getestet | [JBD](Akku-JBD) |
 | Vatrer | Vatrer-Akkus | BT Verbindung | Beta, ungetestet | [Vatrer](Akku-Vatrer) |
 | WattCycle | Akkus „WT…“/„XDZN…“ (App „WattCycle“) | BT Verbindung | von Nutzer getestet | [WattCycle](Akku-WattCycle) |
+| Wattstunde (Topband) | Akkus mit App „WATTSTUNDE“ (nicht Nova) | BT Verbindung (von Hand zuordnen) | Beta, ungetestet | [Wattstunde](Akku-Wattstunde) |
 | alle (Pylontech-/SMA-/Victron-Protokoll) | Akkus am CAN-Bus | CAN | Beta, ungetestet | [Akku am CAN-Bus](Akku-CAN-Bus) |
 | Victron | Smart Lithium | BT mithören | freigegeben | [Victron per Bluetooth](Victron-Bluetooth) |
 

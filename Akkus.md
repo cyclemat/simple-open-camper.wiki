@@ -39,6 +39,7 @@
 | [ECTIVE / Olys / Antarion Solar](Akku-ECTIVE) | Bluetooth, Verbindung | PV, Akku, Last | Beta, ungetestet |
 | [intAct Battery-Guard](Akku-Intact) | Bluetooth, Verbindung | Spannung | Beta, ungetestet |
 | [Enerdrive / TBS Dashboard](Akku-Enerdrive) | Bluetooth, Verbindung | Omnicharge Solar als „Renogy Laderegler" | ePRO & Co. Beta, ungetestet (Weg B QuickLink) |
+| [KA Solar (KickAss MPPT)](Akku-KA-Solar) (Laderegler) | Bluetooth, Verbindung | PV, Akku, Last · Last schaltbar | Beta, an keinem Regler getestet |
 | [JBD / Xiaoxiang](Akku-JBD) | Bluetooth, Verbindung · auch RS485 | ✓ | von Nutzer getestet (Supervolt Polar) |
 | [JK-BMS](Akku-JK) | Bluetooth, Verbindung · auch RS485 | ✓ | Teststand offen – Rückmeldungen willkommen |
 | [LiTime / Redodo / PowerQueen](Akku-LiTime) | Bluetooth, Verbindung | – | von Nutzer getestet (Redodo, LiTime) |
@@ -51,6 +52,7 @@
 | [Super B](Akku-Super-B) | Bluetooth, Verbindung mit Kopplung | – | Beta, an keinem Akku getestet |
 | [Vatrer](Akku-Vatrer) | Bluetooth, Verbindung | ✓ | Beta, an keinem Akku getestet |
 | [WattCycle](Akku-WattCycle) (App „WattCycle“, „WT…“) | Bluetooth, Verbindung | ✓ | von Nutzer getestet (314 Ah) |
+| [Wattstunde](Akku-Wattstunde) (App „WATTSTUNDE“, Topband) | Bluetooth, Verbindung, nur zuhören | ✓ | Beta, an keinem Akku getestet |
 | [Akku am CAN-Bus](Akku-CAN-Bus) | CAN-Kabel, alle Hersteller | – | Beta, an keinem Akku getestet |
 | [Akku am RS485-Kabel](Akku-RS485) | RS485-Kabel: JBD, Daly, JK | ✓ | Beta, an keinem Akku getestet |
 | [Victron Smart Lithium](Victron-Bluetooth) | Bluetooth, nur mithören (Instant Readout) | – | über die Victron-Seite |

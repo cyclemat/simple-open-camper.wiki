@@ -68,12 +68,14 @@ the log; see [Troubleshooting](EN-Troubleshooting)). Device missing? →
 | Overkill Solar | BMS and batteries (JBD) | BT connection | test status open | [JBD](EN-Battery-JBD) |
 | Power Quarry / Shentec | CBT BMS (binary and ASCII) | BT connection | VB037 and CREABEST tested, others beta | [Power Quarry](EN-Battery-Power-Quarry) |
 | PowerBoozt / Wattstunde Nova | "BT-Battery" batteries | BT connection | PowerBoozt tested (200 Ah), Nova beta | [PowerBoozt](EN-Battery-PowerBoozt) |
+| KA Solar (KickAss) | MPPT charge controllers with the "KA Solar" app (20 A, 40 A, in-line) | BT connection (assign by hand), load switchable | beta, untested | [KA Solar](EN-Battery-KA-Solar) |
 | Renogy | batteries (also "Pro"), BT-1/BT-2, charge controllers Rover/Wanderer/Adventurer (also with built-in BT), DC-DC chargers, inverters, Smart Shunt 300/500 | BT connection | DC-DC charger (MPPT), Smart Shunt, LiFePO4 batteries tested; rest beta | [Renogy](EN-Battery-Renogy) |
 | SmartBat | batteries "SmartBat-A/B…" ("LiFePO4 Power" app), incl. Offgridtec | BT connection | tested by a user | [SmartBat](EN-Battery-SmartBat) |
 | Super B | Epsilon and others | BT connection with pairing | beta, untested | [Super B](EN-Battery-Super-B) |
 | Supervolt | Polar (JBD) | BT connection | tested by a user | [JBD](EN-Battery-JBD) |
 | Vatrer | Vatrer batteries | BT connection | beta, untested | [Vatrer](EN-Battery-Vatrer) |
 | WattCycle | batteries "WT…"/"XDZN…" ("WattCycle" app) | BT connection | tested by a user | [WattCycle](EN-Battery-WattCycle) |
+| Wattstunde (Topband) | batteries with the "WATTSTUNDE" app (not Nova) | BT connection (assign by hand) | beta, untested | [Wattstunde](EN-Battery-Wattstunde) |
 | all (Pylontech/SMA/Victron protocol) | batteries on the CAN bus | CAN | beta, untested | [Battery on the CAN bus](EN-Battery-CAN-Bus) |
 | Victron | Smart Lithium | BT listen | released | [Victron via Bluetooth](EN-Victron-Bluetooth) |
 
